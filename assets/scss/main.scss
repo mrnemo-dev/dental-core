@@ -1,0 +1,68 @@
+@use 'components/mega-menu';
+
+// Переменные
+@use 'variables/colors';
+
+// Компоненты
+
+@use 'components/breadcrumbs';
+@use 'components/page';
+@use 'components/header';
+@use 'components/hero';
+@use 'components/triggers';
+@use 'components/mixins';
+@use 'components/services';
+@use 'components/doctors';
+@use 'components/doctor-single';
+@use 'components/doctor-archive';
+@use 'components/service-single';
+@use 'components/service-archive';
+@use 'components/appointment';
+@use 'components/footer';
+@use 'components/disclaimer-bar'; 
+@use 'components/prices';
+@use 'components/sitemap';
+@use 'components/about';
+@use 'components/faq';
+@use 'components/sticky-socials';
+@use 'components/documents';
+@use 'components/promotions';
+@use 'components/contacts';
+@use 'components/blog-archive';
+@use 'components/blog-single';
+@use 'components/reviews';
+@use 'components/works';
+@use 'components/search-modal';
+@use 'components/search-page';  
+@use 'components/not-found';
+@use 'components/vi-mode';
+
+
+
+/* Reset */
+* { box-sizing: border-box; }
+html {
+    scroll-behavior: smooth;
+}
+
+/* Уважение к prefers-reduced-motion — у кого в системе отключены анимации,
+   скролл остаётся мгновенным (a11y) */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+body { margin: 0; font-family: 'Inter', sans-serif; color: var(--color-text); }
+
+/* Визуально скрытый, но доступный для скринридеров и SEO */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}

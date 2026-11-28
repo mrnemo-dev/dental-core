@@ -1,0 +1,180 @@
+/* ─── СТРАНИЦА 404 ─── */
+
+.not-found {
+    padding: 100px 0 80px;
+    background: #fff;
+    text-align: center;
+}
+
+.not-found__inner {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.not-found__code {
+    font-size: 180px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -8px;
+    color: var(--color-primary);
+    opacity: 0.15;
+    margin-bottom: -30px;
+    user-select: none;
+}
+
+.not-found__title {
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--color-text);
+    margin: 0 0 20px;
+    line-height: 1.2;
+}
+
+.not-found__text {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--color-text-light);
+    margin: 0 0 40px;
+}
+
+/* Поиск */
+.not-found__search {
+    display: flex;
+    gap: 8px;
+    background: var(--color-bg-light);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 4px 4px 4px 20px;
+    margin: 0 auto 40px;
+    max-width: 500px;
+    transition: border-color 0.3s, background 0.3s;
+
+    &:focus-within {
+        border-color: var(--color-primary);
+        background: #fff;
+    }
+}
+
+.not-found__search-input {
+    flex: 1;
+    border: none;
+    background: none;
+    padding: 14px 0;
+    font-size: 16px;
+    font-family: inherit;
+    color: var(--color-text);
+    outline: none;
+    min-width: 0;
+
+    &::placeholder {
+        color: var(--color-text-light);
+    }
+
+    &::-webkit-search-cancel-button {
+        display: none;
+    }
+}
+
+.not-found__search-btn {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background: var(--color-primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s;
+
+    &:hover {
+        background: var(--color-primary-dark);
+    }
+}
+
+/* Quick links */
+.not-found__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+}
+
+.not-found__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    background: var(--color-bg-light);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--color-text);
+    font-weight: 600;
+    font-size: 15px;
+    transition: background 0.3s, color 0.3s, transform 0.3s;
+
+    &:hover {
+        background: var(--color-primary);
+        color: #fff;
+        transform: translateY(-2px);
+
+        .not-found__link-icon {
+            color: #fff;
+        }
+    }
+}
+
+.not-found__link-icon {
+    display: inline-flex;
+    color: var(--color-primary);
+    transition: color 0.3s;
+}
+
+/* ─── АДАПТИВ ─── */
+@media (max-width: 768px) {
+    .not-found {
+        padding: 60px 0;
+    }
+
+    .not-found__inner {
+        padding: 0 16px;
+    }
+
+    .not-found__code {
+        font-size: 120px;
+        letter-spacing: -5px;
+        margin-bottom: -20px;
+    }
+
+    .not-found__title {
+        font-size: 28px;
+        margin-bottom: 16px;
+    }
+
+    .not-found__text {
+        font-size: 15px;
+        margin-bottom: 32px;
+
+        br {
+            display: none;
+        }
+    }
+
+    .not-found__search {
+        padding-left: 16px;
+        margin-bottom: 32px;
+    }
+
+    .not-found__search-btn {
+        width: 44px;
+        height: 44px;
+    }
+
+    .not-found__link {
+        font-size: 14px;
+        padding: 12px 18px;
+    }
+}

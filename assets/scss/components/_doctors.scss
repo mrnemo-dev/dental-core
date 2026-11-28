@@ -1,0 +1,247 @@
+/* ===== БЛОК ВРАЧЕЙ ===== */
+.doctors {
+    padding: 60px 0;
+    background: #fff;
+}
+
+.doctors__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.doctors__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.doctors__header-text {
+    flex: 1;
+}
+
+.doctors__controls {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-shrink: 0;
+}
+
+.doctors__title {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--color-text);
+    margin: 0 0 12px;
+    line-height: 1.2;
+}
+
+.doctors__subtitle {
+    font-size: 16px;
+    color: var(--color-text-light);
+    line-height: 1.6;
+    margin: 0;
+    max-width: 700px;
+}
+
+.doctors__all-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: color 0.3s;
+}
+
+.doctors__all-link svg {
+    transition: transform 0.3s;
+}
+
+.doctors__all-link:hover {
+    color: var(--color-primary);
+}
+
+.doctors__all-link:hover svg {
+    transform: translateX(4px);
+}
+
+/* Слайдер */
+.doctors__slider {
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Выравнивание карточек по высоте в слайдере */
+.doctors__slider .swiper-slide {
+    height: auto;               /* slide не диктует высоту — растягивается по контенту */
+    display: flex;              /* внутренний flex для растягивания карточки */
+}
+
+.doctors__slider .doctor-card {
+    height: 100%;               /* карточка занимает всю высоту slide */
+    width: 100%;
+}
+
+.doctors__slider:not(.has-slider) .doctor-card {
+    height: 100%;
+}
+
+.doctor-card {
+    background: var(--color-bg-light);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-decoration: none;      /* ← убирает подчёркивание у ссылки */
+    color: inherit; 
+}
+
+.doctor-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.doctor-card__photo-wrap {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: #e5e7eb;
+}
+
+.doctor-card__photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.5s ease;
+}
+
+.doctor-card:hover .doctor-card__photo {
+    transform: scale(1.05);
+}
+
+.doctor-card__info {
+    padding: 20px;
+    text-align: center;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.doctor-card__name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-text);
+    margin: 0 0 8px;
+    line-height: 1.3;
+}
+
+.doctor-card__role {
+    font-size: 14px;
+    color: var(--color-primary);
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+
+.doctor-card__exp {
+    font-size: 13px;
+    color: var(--color-text-light);
+    margin: 0;
+}
+/* Навигация — стрелки справа от ссылки */
+.doctors__nav {
+    display: flex;
+    gap: 12px;
+}
+
+.doctors__prev,
+.doctors__next {
+    width: 44px;
+    height: 44px;
+    background: var(--color-bg-light);
+    border: none;
+    border-radius: 50%;
+    color: var(--color-text);
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.doctors__prev:hover,
+.doctors__next:hover {
+    background: var(--color-primary);
+    color: #fff;
+}
+
+/* Адаптив */
+@media (max-width: 992px) {
+    .doctors__header {
+        flex-direction: column;
+        gap: 16px;
+    }
+    
+    .doctors__controls {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .doctors__title {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .doctors {
+        padding: 40px 0;
+    }
+    
+    .doctors__container {
+        padding: 0 16px;
+    }
+    
+    .doctors__title {
+        font-size: 26px;
+    }
+    
+    .doctors__subtitle {
+        font-size: 14px;
+    }
+    
+    .doctors__prev,
+    .doctors__next {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* Fallback: если слайдер не инициализирован (≤ 4 врачей) — показываем сеткой */
+.doctors__slider:not(.has-slider) .swiper-wrapper {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.doctors__slider:not(.has-slider) .swiper-slide {
+    width: auto !important;
+}
+
+@media (max-width: 992px) {
+    .doctors__slider:not(.has-slider) .swiper-wrapper {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .doctors__slider:not(.has-slider) .swiper-wrapper {
+        grid-template-columns: 1fr;
+    }
+}

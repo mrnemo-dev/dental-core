@@ -1,0 +1,357 @@
+/* ─── ВЕРХНЯЯ ЗОНА ФУТЕРА ─── */
+.footer-top {
+    background: var(--color-bg-light);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.footer-top__inner {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 40px 20px; 
+}
+
+.footer-top__logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.footer-top__logo-img {
+    height: 60px;
+    width: auto;
+    display: block;
+}
+
+.footer-top__logo-emoji {
+    font-size: 40px;
+    line-height: 1;
+}
+
+.footer-top__logo-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    line-height: 1;
+}
+
+.footer-top__logo-title {
+    color: var(--color-primary);
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.5px;
+}
+
+.footer-top__logo-subtitle {
+    color: var(--color-text-light);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 400;
+}
+
+.footer-top__description {
+    flex: 1;
+    color: var(--color-text-light);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.footer-top__cta {
+    background: var(--color-primary);
+    color: #fff;
+    padding: 14px 32px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    flex-shrink: 0;
+    transition: background 0.3s ease;
+
+    &:hover {
+        background: var(--color-primary-dark);
+    }
+}
+
+
+/* Мобильная версия: всё стопкой, CTA на всю ширину */
+@media (max-width: 768px) {
+    .footer-top__inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+    }
+
+    .footer-top__cta {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* ─── СРЕДНЯЯ ЗОНА ФУТЕРА ─── */
+.footer-main {
+    background: var(--color-bg);
+    padding: 60px 0;
+}
+
+.footer-main__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.footer-main__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+}
+
+.footer-main__col {
+    min-width: 0;
+}
+
+.footer-main__title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-text);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 0 20px;
+}
+
+/* Меню в колонках */
+.footer-main__menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.footer-main__menu li {
+    margin-bottom: 12px;
+}
+
+.footer-main__menu a {
+    color: var(--color-text-light);
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.3s;
+
+    &:hover {
+        color: var(--color-primary);
+    }
+}
+
+/* Колонка контактов */
+.footer-main__phone {
+    display: block;
+    color: var(--color-text);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 20px;
+
+    &:hover {
+        color: var(--color-primary);
+    }
+}
+
+.footer-main__contact-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--color-text-light);
+    text-decoration: none;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 14px;
+
+    svg {
+        flex-shrink: 0;
+        margin-top: 2px;
+        color: var(--color-primary);
+    }
+
+    &:hover {
+        color: var(--color-primary);
+    }
+}
+
+/* Адаптив */
+@media (max-width: 992px) {
+    .footer-main__grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-main {
+        padding: 40px 0;
+    }
+
+    .footer-main__inner {
+        padding: 0 16px;
+    }
+
+    .footer-main__grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+}
+
+/* ─── ОПЦИОНАЛЬНЫЕ БЛОКИ ФУТЕРА ─── */
+.footer-optional {
+    background: var(--color-bg);
+    padding: 0 0 60px;
+}
+
+.footer-optional__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* Карта */
+.footer-map {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--color-bg-light);
+
+    iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+    }
+}
+
+/* Соцсети */
+.footer-socials {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    align-self: flex-end; 
+    flex-wrap: wrap;
+
+    .footer-main__title {
+        margin: 0;
+    }
+}
+
+.footer-socials__list {
+    display: flex;
+    gap: 12px;
+}
+
+.footer-socials__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: var(--color-bg-light);
+    border-radius: 8px;
+    color: var(--color-primary);
+    transition: background 0.3s, color 0.3s, transform 0.3s;
+
+    &:hover {
+        background: var(--color-primary);
+        color: #fff;
+        transform: translateY(-2px);
+    }
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+    .footer-optional {
+        padding: 0 0 40px;
+    }
+
+    .footer-optional__inner {
+        padding: 0 16px;
+        gap: 28px;
+    }
+
+    .footer-socials {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        align-self: flex-start;
+    }
+}
+
+/* ─── НИЖНЯЯ ЗОНА ФУТЕРА ─── */
+.footer-bottom {
+    background: var(--color-bg);
+    border-top: 1px solid var(--color-border);
+    padding: 30px 0;
+}
+
+.footer-bottom__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.footer-bottom__legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    color: var(--color-text-light);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.footer-bottom__legal-line {
+    display: inline-block;
+}
+
+.footer-bottom__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    color: var(--color-text-light);
+    font-size: 13px;
+}
+
+.footer-bottom__link {
+    color: var(--color-text-light);
+    text-decoration: none;
+    transition: color 0.3s;
+
+    &:hover {
+        color: var(--color-primary);
+    }
+}
+
+.footer-bottom__copyright {
+    color: var(--color-text-light);
+}
+
+@media (max-width: 768px) {
+    .footer-bottom {
+        padding: 24px 0;
+    }
+
+    .footer-bottom__inner {
+        padding: 0 16px;
+    }
+
+    .footer-bottom__legal,
+    .footer-bottom__bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}

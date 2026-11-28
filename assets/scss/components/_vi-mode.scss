@@ -1,0 +1,63 @@
+/* ─── РЕЖИМ ДЛЯ СЛАБОВИДЯЩИХ ─── */
+
+html.vi-mode {
+    font-size: 20px;  
+    zoom: 1.3;                 /* базовый шрифт крупнее (было 16px) */
+
+    body {
+        background: #fff !important;
+        color: #000 !important;
+    }
+
+    /* Ссылки — заметные */
+    a {
+        color: #0000ee !important;
+        text-decoration: underline !important;
+    }
+
+    /* Отключаем анимации — важно для вестибулярных расстройств */
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    /* Изображения — ч/б (не скрываем — работы до/после нужны) */
+    img {
+        filter: grayscale(100%) !important;
+    }
+
+    /* Формы — с явной обводкой */
+    button,
+    input,
+    textarea,
+    select {
+        border: 2px solid #000 !important;
+        background: #fff !important;
+        color: #000 !important;
+    }
+
+    /* Декоративные оверлеи — убираем (мешают читать текст) */
+    .hero__overlay,
+    .appointment__overlay,
+    .about-hero__overlay,
+    .post-hero__overlay,
+    .service-hero__photo-wrap,
+    .doctor-hero__photo-wrap {
+        background: transparent !important;
+    }
+
+    /* Фокус — ярко-красный, очень заметный */
+    :focus-visible {
+        outline: 3px solid #ff0000 !important;
+        outline-offset: 2px !important;
+    }
+
+    /* Хедер: сохраняем sticky, но убираем тень — она мешает контрасту */
+    .site-header.is-scrolled {
+        box-shadow: none !important;
+        border-bottom: 2px solid #000;
+    }
+}

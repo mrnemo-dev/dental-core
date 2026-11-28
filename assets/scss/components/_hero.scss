@@ -1,0 +1,271 @@
+/* ===== HERO СЕКЦИЯ ===== */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 600px;
+    overflow: hidden;
+}
+
+.hero__slider {
+    width: 100%;
+    height: 100%;
+}
+
+.hero__slide {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.7) 0%,
+        rgba(0, 0, 0, 0.4) 50%,
+        rgba(0, 0, 0, 0.1) 100%
+    );
+}
+
+.hero__content {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.hero__title {
+    color: #fff;
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 24px;
+    max-width: 700px;
+}
+
+.hero__subtitle {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 20px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+    max-width: 600px;
+}
+
+.hero__buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.hero__btn {
+    display: inline-block;
+    padding: 16px 32px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.hero__btn--primary {
+    background: var(--color-primary);
+    color: #fff;
+    border: 2px solid var(--color-primary);
+}
+
+.hero__btn--primary:hover {
+    background: var(--color-primary-dark);
+    border-color: var(--color-primary-dark);
+}
+
+.hero__btn--secondary {
+    background: transparent;
+    color: #fff;
+    border: 2px solid #fff;
+}
+
+.hero__btn--secondary:hover {
+    background: #fff;
+    color: var(--color-text);
+}
+
+/* ===== НАВИГАЦИЯ HERO ===== */
+.hero__pagination {
+    bottom: 40px !important;
+}
+
+.hero__pagination .swiper-pagination-bullet {
+    width: 12px;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.5);
+    opacity: 1;
+}
+
+.hero__pagination .swiper-pagination-bullet-active {
+    background: var(--color-primary);
+}
+
+.hero__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.hero__prev,
+.hero__next {
+    pointer-events: auto !important;
+    width: 50px !important;
+    height: 50px !important;
+    background: rgba(255, 255, 255, 0.2) !important;
+    border: none !important;
+    border-radius: 50% !important;
+    color: #fff !important;
+    cursor: pointer !important;
+    transition: background 0.3s !important;
+    
+    /* КЛЮЧЕВОЕ: перебиваем скрытие от Swiper */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.hero__prev:hover,
+.hero__next:hover {
+    background: rgba(255, 255, 255, 0.4) !important;
+}
+
+/* КЛЮЧЕВОЕ: перебиваем SVG-стрелки Swiper 11 и возвращаем твои символы */
+.hero__prev::after,
+.hero__next::after {
+    font-family: inherit !important; /* Сбрасываем шрифт иконок Swiper */
+    font-size: 28px !important;      /* Чуть крупнее для лучшей видимости */
+    font-weight: bold !important;
+    line-height: 1 !important;
+}
+
+.hero__prev::after {
+    content: '‹' !important;
+    margin-right: 4px; /* Визуальная центровка символа */
+}
+
+.hero__next::after {
+    content: '›' !important;
+    margin-left: 4px;
+}
+
+/* Адаптив */
+@media (max-width: 992px) {
+    .hero {
+        height: 70vh;
+        min-height: 500px;
+    }
+    
+    .hero__title {
+        font-size: 40px;
+    }
+    
+    .hero__subtitle {
+        font-size: 18px;
+    }
+}
+
+
+.hero__slide {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    animation: kenBurns 8s ease-out infinite alternate;
+}
+
+/* Ken Burns эффект — только на десктопе */
+@media (min-width: 768px) {
+    .hero__slide {
+        animation: kenBurns 8s ease-out infinite alternate;
+    }
+    
+    .hero__slide:not(.swiper-slide-active) {
+        animation-play-state: paused;
+    }
+}
+
+@keyframes kenBurns {
+    0% {
+        background-size: 100%;
+        background-position: center;
+    }
+    100% {
+        background-size: 115%;
+        background-position: center;
+    }
+}
+
+/* Пауза анимации на неактивных слайдах — чтобы не было дёргания при смене */
+.hero__slide:not(.swiper-slide-active) {
+    animation-play-state: paused;
+}
+
+
+
+@media (max-width: 768px) {
+    .hero {
+        height: auto;
+        min-height: 0;
+    }
+    
+    .hero__slide {
+        height: 350px;
+        background-size: cover !important;
+        background-position: center !important;
+    }
+    
+    .hero__content {
+        padding: 40px 20px;
+        align-items: center;
+        text-align: center;
+        justify-content: center;
+    }
+    
+    .hero__title {
+        font-size: 28px;
+        max-width: 100%;
+    }
+    
+    .hero__subtitle {
+        font-size: 15px;
+        max-width: 100%;
+    }
+    
+    .hero__btn {
+        padding: 12px 24px;
+        font-size: 14px;
+    }
+    
+    /* Скрываем стрелки и точки на мобильном */
+    .hero__nav,
+    .hero__pagination {
+        display: none !important;
+    }
+}
+

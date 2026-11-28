@@ -1,0 +1,350 @@
+/* ===== INLINE ФОРМА НА ГЛАВНОЙ ===== */
+.appointment {
+    scroll-margin-top: 80px;
+    position: relative;
+    padding: 80px 0;
+    overflow: hidden;
+    color: #fff;
+}
+
+.appointment__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 120%;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Параллакс */
+    z-index: 0;
+}
+
+.appointment__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.85), rgba(124, 58, 237, 0.75));
+    z-index: 1;
+}
+
+.appointment__container {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.appointment__title {
+    font-size: 40px;
+    font-weight: 700;
+    margin: 0 0 16px;
+    line-height: 1.2;
+}
+
+.appointment__text {
+    font-size: 16px;
+    line-height: 1.6;
+    opacity: 0.9;
+    margin: 0;
+}
+
+.appointment__form {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 32px;
+    border-radius: 16px;
+    color: var(--color-text);
+}
+
+.appointment__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.appointment__field {
+    margin-bottom: 16px;
+}
+
+.appointment__field--full {
+    grid-column: 1 / -1;
+}
+
+.appointment__field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--color-text);
+}
+
+.appointment__field .required {
+    color: #ef4444;
+}
+
+.appointment__field input,
+.appointment__field textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    transition: border-color 0.3s;
+    box-sizing: border-box;
+}
+
+.appointment__field input:focus,
+.appointment__field textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+}
+
+.appointment__consent {
+    margin: 20px 0;
+}
+
+.checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--color-text-light);
+    cursor: pointer;
+}
+
+.checkbox input {
+    margin-top: 3px;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--color-primary);
+}
+
+.checkbox a {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+.appointment__submit {
+    width: 100%;
+    padding: 16px;
+    background: var(--color-primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.appointment__submit:hover {
+    background: var(--color-primary-dark);
+}
+
+.appointment__message {
+    margin-top: 12px;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* ===== МОДАЛКА ===== */
+.appointment-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.appointment-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.appointment-modal__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+}
+
+.appointment-modal__content {
+    position: relative;
+    background: #fff;
+    border-radius: 16px;
+    padding: 40px;
+    max-width: 700px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    z-index: 1;
+    transform: translateY(20px) scale(0.96);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.appointment-modal.is-open .appointment-modal__content {
+    transform: translateY(0) scale(1);
+}
+
+/* Уважение к prefers-reduced-motion — отключаем анимацию для тех,
+   кто в системе включил «уменьшить движение» */
+@media (prefers-reduced-motion: reduce) {
+    .appointment-modal,
+    .appointment-modal__content {
+        transition: none;
+    }
+}
+
+.appointment-modal__close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--color-text-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background 0.3s;
+}
+
+.appointment-modal__close:hover {
+    background: var(--color-bg-light);
+}
+
+.appointment-modal__title {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 12px;
+    color: var(--color-text);
+}
+
+.appointment-modal__text {
+    font-size: 15px;
+    color: var(--color-text-light);
+    margin: 0 0 24px;
+    line-height: 1.6;
+}
+
+.appointment-modal__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.appointment-modal__field {
+    margin-bottom: 16px;
+}
+
+.appointment-modal__field--full {
+    grid-column: 1 / -1;
+}
+
+.appointment-modal__field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.appointment-modal__field input,
+.appointment-modal__field textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.appointment-modal__field input:focus,
+.appointment-modal__field textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+}
+
+.appointment-modal__submit {
+    width: 100%;
+    padding: 16px;
+    background: var(--color-primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+/* Адаптив */
+@media (max-width: 992px) {
+    .appointment__container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .appointment__bg {
+        background-attachment: scroll; /* Параллакс отключаем на мобильных — лагает */
+    }
+}
+
+@media (max-width: 768px) {
+    .appointment {
+        padding: 50px 0;
+    }
+    .appointment__container {
+        padding: 0 16px;
+    }
+    .appointment__title {
+        font-size: 28px;
+    }
+    .appointment__form {
+        padding: 24px;
+    }
+    .appointment__row,
+    .appointment-modal__row {
+        grid-template-columns: 1fr;
+    }
+    .appointment-modal__content {
+        padding: 24px;
+    }
+    .appointment-modal__title {
+        font-size: 22px;
+    }
+}
+
+/* Визуальная валидация телефона */
+.appointment__field input[type="tel"].is-invalid,
+.appointment-modal__field input[type="tel"].is-invalid {
+    border-color: #ef4444;
+}
+
+.appointment__field input[type="tel"].is-valid,
+.appointment-modal__field input[type="tel"].is-valid {
+    border-color: #10b981;
+}

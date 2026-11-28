@@ -1,0 +1,183 @@
+.sticky-socials {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 900;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+/* === АНИМИРОВАННЫЙ ТРИГГЕР === */
+.sticky-socials__trigger {
+    width: 56px;
+    height: 56px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.sticky-socials__trigger:hover {
+    transform: scale(1.05);
+}
+
+/* Иконки лежат в стопке, видна только активная */
+.sticky-socials__trigger-icon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 12px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Активная иконка проигрывает "конвейер": въезд слева → пауза → выезд вправо */
+.sticky-socials__trigger-icon.is-active {
+    animation: pass var(--slot, 1.5s) ease both;
+}
+
+@keyframes pass {
+    0%   { opacity: 0; transform: translateX(-100%); }
+    12%  { opacity: 1; transform: translateX(0); }
+    88%  { opacity: 1; transform: translateX(0); }
+    100% { opacity: 0; transform: translateX(100%); }
+}
+
+/* === РАСКРЫВАЮЩИЙСЯ СПИСОК (ВВЕРХ) === */
+.sticky-socials__dropdown {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 12px;
+    
+    /* Скрыт по умолчанию */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+}
+
+/* Открытое состояние */
+.sticky-socials.is-open .sticky-socials__dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.sticky-socials__dropdown-item {
+    width: 48px;
+    height: 48px;
+    background: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-decoration: none;
+    overflow: hidden;
+    transition: transform 0.2s ease;
+}
+
+.sticky-socials__dropdown-item img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+}
+
+.sticky-socials__dropdown-item:hover {
+    transform: scale(1.1);
+}
+
+/* Крестик закрытия */
+.sticky-socials__close {
+    width: 48px;
+    height: 48px;
+    background: #9ca3af;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: background 0.2s ease;
+}
+
+.sticky-socials__close:hover {
+    background: #6b7280;
+}
+
+/* Скрываем триггер, когда список открыт */
+.sticky-socials.is-open .sticky-socials__trigger {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.8);
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+    .sticky-socials {
+        right: 14px;
+        bottom: 14px;
+    }
+    .sticky-socials__trigger {
+        width: 50px;
+        height: 50px;
+    }
+    .sticky-socials__dropdown-item,
+    .sticky-socials__close {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+/* Кнопка "наверх" */
+.sticky-socials__up {
+    width: 48px;
+    height: 48px;
+    background: var(--color-primary);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(139, 92, 246, 0.4);
+    transition: opacity 0.3s ease, transform 0.25s ease, background 0.2s ease;
+    
+    /* Скрыта по умолчанию */
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+}
+
+.sticky-socials__up.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.sticky-socials__up:hover {
+    background: var(--color-primary-dark);
+    transform: translateY(-3px);
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+    .sticky-socials__up {
+        width: 44px;
+        height: 44px;
+    }
+}

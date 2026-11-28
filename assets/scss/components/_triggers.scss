@@ -1,0 +1,92 @@
+/* ===== ТРИГГЕРЫ ДОВЕРИЯ ===== */
+.triggers {
+    padding: 60px 0;
+    background: var(--color-bg);
+}
+
+.triggers__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.triggers__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+.trigger {
+    text-align: center;
+    padding: 30px 20px;
+    background: var(--color-bg-light);
+    border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.trigger:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.trigger__icon {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 20px;
+    object-fit: contain;
+}
+
+.trigger__title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 12px;
+}
+
+.trigger__subtitle {
+    font-size: 14px;
+    color: var(--color-text-light);
+    line-height: 1.6;
+}
+
+/* Адаптив */
+@media (max-width: 992px) {
+    .triggers__grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .triggers {
+        padding: 30px 0 30px; 
+    }
+    
+    .triggers__container {
+        padding: 0 16px;
+    }
+    
+    .triggers__grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+    
+    .trigger {
+        padding: 16px 8px;
+    }
+    
+    .trigger__icon {
+        width: 40px;
+        height: 40px;
+        margin-bottom: 12px;
+    }
+    
+    .trigger__title {
+        font-size: 13px;
+        margin-bottom: 0;
+    }
+    
+    .trigger__subtitle {
+        display: none;
+    }
+}

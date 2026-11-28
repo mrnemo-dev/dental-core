@@ -1,0 +1,243 @@
+/* ===== БЛОК УСЛУГ НА ГЛАВНОЙ ===== */
+.services {
+    padding: 60px 0;
+    background: var(--color-bg);
+}
+
+.services__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+/* Шапка: заголовок слева, ссылка справа */
+.services__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.services__title {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--color-text);
+    margin: 0 0 12px;
+    line-height: 1.2;
+}
+
+.services__subtitle {
+    font-size: 16px;
+    color: var(--color-text-light);
+    line-height: 1.6;
+    margin: 0;
+    max-width: 700px;
+}
+
+.services__all-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: color 0.3s;
+    flex-shrink: 0;
+}
+
+.services__all-link svg {
+    transition: transform 0.3s;
+}
+
+.services__all-link:hover {
+    color: var(--color-primary);
+}
+
+.services__all-link:hover svg {
+    transform: translateX(4px);
+}
+
+/* Сетка карточек */
+.services__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+/* Карточка */
+.services__card {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-bg-light);
+    border-radius: 12px;
+    padding: 24px;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.services__card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Верх карточки: превью + стрелка */
+.services__card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.services__preview {
+    width: 120px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-shrink: 0;
+}
+
+.services__preview-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.services__preview-icon {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+}
+
+/* Стрелка в правом верхнем углу */
+.services__arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: var(--color-text-light);
+    transition: color 0.3s, background 0.3s, transform 0.3s;
+}
+
+.services__card:hover .services__arrow {
+    color: var(--color-primary);
+    background: rgba(139, 92, 246, 0.1);
+    transform: translateX(3px);
+}
+
+.services__card-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-text);
+    margin: 0 0 12px;
+    transition: color 0.3s;
+}
+
+.services__card:hover .services__card-title {
+    color: var(--color-primary);
+}
+
+/* Подпункты через точку */
+.services__card-sub {
+    font-size: 14px;
+    color: var(--color-text-light);
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Скрытые карточки */
+.services__card.is-hidden {
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+}
+
+/* Кнопка "показать ещё" */
+.services__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin: 32px auto 0;
+    background: var(--color-bg-light);
+    border: none;
+    border-radius: 50%;
+    color: var(--color-text);
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s, transform 0.3s;
+}
+
+.services__toggle:hover {
+    background: var(--color-primary);
+    color: #fff;
+}
+
+.services__grid.is-expanded .services__card.is-hidden {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.services__grid.is-expanded ~ .services__toggle svg {
+    transform: rotate(180deg);
+}
+
+.services__toggle svg {
+    transition: transform 0.3s;
+}
+
+/* ===== АДАПТИВ ===== */
+@media (max-width: 992px) {
+    .services__grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .services__title {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .services {
+        padding: 30px 0;
+    }
+
+    .services__container {
+        padding: 0 16px;
+    }
+
+    .services__header {
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 28px;
+    }
+
+    .services__title {
+        font-size: 26px;
+    }
+
+    .services__subtitle {
+        font-size: 14px;
+    }
+
+    .services__grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .services__card {
+        padding: 20px;
+    }
+
+    .services__card-title {
+        font-size: 18px;
+    }
+}

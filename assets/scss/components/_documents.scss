@@ -1,0 +1,123 @@
+.documents-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 32px;
+}
+
+.documents-tabs__btn {
+    display: inline-block;
+    padding: 8px 18px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    color: var(--color-text);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.3s;
+
+    &:hover {
+        background: var(--color-primary);
+        border-color: var(--color-primary);
+        color: #fff;
+    }
+
+    &.is-active {
+        background: var(--color-primary);
+        border-color: var(--color-primary);
+        color: #fff;
+    }
+}
+
+/* Группы документов */
+.documents-group {
+    margin-bottom: 40px;
+}
+
+.documents-group__title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--color-primary);
+}
+
+.documents-group__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.documents-group__item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.documents-group__item:last-child {
+    border-bottom: none;
+}
+
+.documents-group__number {
+    font-weight: 700;
+    color: var(--color-primary);
+    min-width: 30px;
+}
+
+.documents-group__link {
+    color: var(--color-text);
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.documents-group__link:hover {
+    color: var(--color-primary);
+}
+
+.documents-group__ext {
+    color: var(--color-text-light);
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+/* Скрытие групп при фильтрации */
+.documents-group.is-hidden {
+    display: none !important;
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+    .documents-tabs {
+        gap: 8px;
+        margin-top: 24px;
+    }
+    
+    .documents-tabs__btn {
+        padding: 8px 16px;
+        font-size: 14px;
+    }
+    
+    .documents-group__title {
+        font-size: 18px;
+    }
+    
+    .documents-group__item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    
+    .documents-group__number {
+        min-width: auto;
+    }
+}

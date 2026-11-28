@@ -1,0 +1,17 @@
+{
+    "liveSassCompile.settings.formats": [
+        {
+            "format": "expanded",
+            "extensionName": ".css",
+            "savePath": "/assets/css"
+        }
+    ],
+    "liveSassCompile.settings.excludeList": [
+        "**/node_modules/**",
+        "**/vendor/**",
+        "**/style.css"
+    ],
+    "liveSassCompile.settings.includeItems": [
+        "/assets/scss/main.scss"
+    ]
+}
