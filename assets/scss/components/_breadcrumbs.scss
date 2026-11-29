@@ -1,26 +1,26 @@
 /* ─── ХЛЕБНЫЕ КРОШКИ ─── */
 .breadcrumbs {
-    padding: 20px 0;
+    padding: var(--space-20) 0;
     background: var(--color-bg-light);
     border-bottom: 1px solid var(--color-border);
-    font-size: 14px;
+    font-size: var(--font-size-sm);
 }
 
 .breadcrumbs__inner {
-    max-width: 1200px;
+    max-width: var(--container-width);
     margin: 0 auto;
-    padding: 0 40px;
+    padding: 0 var(--container-padding-desktop);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: var(--space-sm);
     color: var(--color-text-light);
 }
 
 .breadcrumbs__link {
     color: var(--color-text-light);
     text-decoration: none;
-    transition: color 0.3s;
+    transition: color var(--duration-normal) var(--easing-in-out);
 
     &:hover {
         color: var(--color-primary);
@@ -34,16 +34,16 @@
 
 .breadcrumbs__current {
     color: var(--color-text);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
 }
 
 @media (max-width: 768px) {
     .breadcrumbs {
-        padding: 16px 0;
-        font-size: 13px;
+        padding: var(--space-md) 0;
+        font-size: 13px;   /* 13px нет в шкале — оставляем raw */
     }
 
     .breadcrumbs__inner {
-        padding: 0 16px;
+        padding: 0 var(--container-padding-mobile);
     }
 }
