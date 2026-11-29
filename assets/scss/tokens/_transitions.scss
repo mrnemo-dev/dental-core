@@ -1,0 +1,19 @@
+/* ─── ПЕРЕХОДЫ И АНИМАЦИИ ─── */
+:root {
+    /* Длительности */
+    --duration-fast: 0.2s;
+    --duration-normal: 0.3s;
+    --duration-slow: 0.5s;
+
+    /* Кривые */
+    --easing-default: ease;
+    --easing-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+    --easing-out: cubic-bezier(0.16, 1, 0.3, 1);      /* «пружина» — как в модалке */
+    --easing-in: cubic-bezier(0.4, 0, 1, 1);
+
+    /* Готовые комбинации */
+    --transition-fast: all var(--duration-fast) var(--easing-in-out);
+    --transition-normal: all var(--duration-normal) var(--easing-in-out);
+    --transition-slow: all var(--duration-slow) var(--easing-in-out);
+    --transition-smooth: all var(--duration-normal) var(--easing-out);
+}

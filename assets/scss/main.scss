@@ -1,16 +1,34 @@
-@use 'components/mega-menu';
+/* ═══════════════════════════════════════════
+   MAIN — точка входа SCSS
+   
+   Порядок:
+   1. Tokens  — переменные (цвета, шрифты, радиусы, тени, переходы)
+   2. Brand   — переопределение переменных под клиента
+   3. Base    — reset и базовые стили (body, заголовки)
+   4. Components — все компоненты темы
+   ═══════════════════════════════════════════ */
 
-// Переменные
-@use 'variables/colors';
+/* ─── 1. TOKENS ─── */
+@use 'tokens/colors';
+@use 'tokens/typography';
+@use 'tokens/radius';
+@use 'tokens/shadows';
+@use 'tokens/transitions';
+@use 'tokens/spacing';
 
-// Компоненты
+/* ─── 2. BRAND ─── */
+@use 'brands/default';
 
+/* ─── 3. BASE ─── */
+@use 'base/reset';
+
+/* ─── 4. COMPONENTS ─── */
 @use 'components/breadcrumbs';
 @use 'components/page';
 @use 'components/header';
+@use 'components/mega-menu';
 @use 'components/hero';
-@use 'components/triggers';
-@use 'components/mixins';
+@use 'components/triggers';          
 @use 'components/services';
 @use 'components/doctors';
 @use 'components/doctor-single';
@@ -19,7 +37,7 @@
 @use 'components/service-archive';
 @use 'components/appointment';
 @use 'components/footer';
-@use 'components/disclaimer-bar'; 
+@use 'components/disclaimer-bar';
 @use 'components/prices';
 @use 'components/sitemap';
 @use 'components/about';
@@ -33,36 +51,6 @@
 @use 'components/reviews';
 @use 'components/works';
 @use 'components/search-modal';
-@use 'components/search-page';  
+@use 'components/search-page';
 @use 'components/not-found';
 @use 'components/vi-mode';
-
-
-
-/* Reset */
-* { box-sizing: border-box; }
-html {
-    scroll-behavior: smooth;
-}
-
-/* Уважение к prefers-reduced-motion — у кого в системе отключены анимации,
-   скролл остаётся мгновенным (a11y) */
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-}
-body { margin: 0; font-family: 'Inter', sans-serif; color: var(--color-text); }
-
-/* Визуально скрытый, но доступный для скринридеров и SEO */
-.sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-}

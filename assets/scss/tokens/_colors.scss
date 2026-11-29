@@ -1,0 +1,26 @@
+/* ─── ЦВЕТА ─── */
+:root {
+    /* Основные */
+    --color-primary: #8B7FD4;
+    --color-primary-dark: #7A6EC3;
+    --color-primary-light: #A89FE0;
+
+    /* Текст */
+    --color-text: #2C3E50;
+    --color-text-light: #7F8C8D;
+    --color-text-inverse: #FFFFFF;
+
+    /* Фоны */
+    --color-bg: #FFFFFF;
+    --color-bg-light: #F5F7F8;
+    --color-bg-dark: #1A1A1A;
+
+    /* Границы */
+    --color-border: #E5E7EB;
+    --color-border-strong: #D1D5DB;
+
+    /* Семантические (для акцентов — успех/ошибка) */
+    --color-success: #10B981;
+    --color-danger: #EF4444;
+    --color-warning: #F59E0B;
+}

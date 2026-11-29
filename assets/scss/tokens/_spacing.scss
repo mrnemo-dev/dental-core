@@ -1,0 +1,20 @@
+/* ─── ОТСТУПЫ ─── */
+:root {
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 48px;
+    --space-3xl: 64px;
+    --space-4xl: 80px;
+
+    /* Секции */
+    --space-section-desktop: 60px;
+    --space-section-mobile: 40px;
+
+    /* Контейнер */
+    --container-width: 1200px;
+    --container-padding-desktop: 40px;
+    --container-padding-mobile: 16px;
+}

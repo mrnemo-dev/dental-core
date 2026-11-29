@@ -1,103 +1,166 @@
 @charset "UTF-8";
-.mega-menu-wrapper {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  background: #fff;
-  border-top: 1px solid var(--color-border);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-10px);
-  transition: all 0.3s ease;
-  z-index: 99;
-  padding: 32px 0;
-  pointer-events: none;
-}
+/* ═══════════════════════════════════════════
+   MAIN — точка входа SCSS
 
-.mega-menu-wrapper.is-open {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-  pointer-events: auto;
-}
-
-.mega-menu__grid {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
-}
-
-.mega-menu__col {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.mega-menu__cat-title {
-  font-size: 14px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin: 0;
-  padding-bottom: 8px;
-  border-bottom: 2px solid var(--color-primary);
-}
-
-.mega-menu__cat-title a {
-  color: var(--color-text);
-  text-decoration: none;
-}
-
-.mega-menu__cat-title a:hover {
-  color: var(--color-primary);
-}
-
-.mega-menu__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.mega-menu__list li a {
-  color: var(--color-text-light);
-  text-decoration: none;
-  font-size: 14px;
-  transition: color 0.3s;
-}
-
-.mega-menu__list li a:hover {
-  color: var(--color-primary);
-}
-
-.mega-menu__more a {
-  color: var(--color-primary) !important;
-  font-weight: 600;
-}
-
-@media (max-width: 992px) {
-  .mega-menu-wrapper {
-    display: none !important;
-  }
-}
-/* Палитра — меняем в одном месте (наш брендбук-переключатель) */
+   Порядок:
+   1. Tokens  — переменные (цвета, шрифты, радиусы, тени, переходы)
+   2. Brand   — переопределение переменных под клиента
+   3. Base    — reset и базовые стили (body, заголовки)
+   4. Components — все компоненты темы
+   ═══════════════════════════════════════════ */
+/* ─── 1. TOKENS ─── */
+/* ─── ЦВЕТА ─── */
 :root {
-  --color-primary: #8B7FD4; /* Сиренево-голубой с Pinterest */
+  /* Основные */
+  --color-primary: #8B7FD4;
   --color-primary-dark: #7A6EC3;
+  --color-primary-light: #A89FE0;
+  /* Текст */
   --color-text: #2C3E50;
   --color-text-light: #7F8C8D;
+  --color-text-inverse: #FFFFFF;
+  /* Фоны */
   --color-bg: #FFFFFF;
   --color-bg-light: #F5F7F8;
+  --color-bg-dark: #1A1A1A;
+  /* Границы */
   --color-border: #E5E7EB;
+  --color-border-strong: #D1D5DB;
+  /* Семантические (для акцентов — успех/ошибка) */
+  --color-success: #10B981;
+  --color-danger: #EF4444;
+  --color-warning: #F59E0B;
 }
 
+/* ─── ТИПОГРАФИКА ─── */
+:root {
+  /* Семейства */
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Inter', system-ui, -apple-system, sans-serif;
+  /* Базовый размер */
+  --font-size-base: 16px;
+  /* Шкала размеров (rem = масштабируется вместе с root) */
+  --font-size-xs: 0.75rem; /* 12px */
+  --font-size-sm: 0.875rem; /* 14px */
+  --font-size-md: 1rem; /* 16px */
+  --font-size-lg: 1.125rem; /* 18px */
+  --font-size-xl: 1.25rem; /* 20px */
+  --font-size-2xl: 1.5rem; /* 24px */
+  --font-size-3xl: 2rem; /* 32px */
+  --font-size-4xl: 2.5rem; /* 40px */
+  --font-size-5xl: 3rem; /* 48px */
+  /* Межстрочные */
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.7;
+  /* Насыщенность */
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+}
+
+/* ─── РАДИУСЫ ─── */
+:root {
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-full: 9999px; /* круглые кнопки/аватары */
+}
+
+/* ─── ТЕНИ ─── */
+:root {
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.10);
+  --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.15);
+  /* Специальные */
+  --shadow-primary: 0 4px 12px rgba(139, 127, 212, 0.3); /* тень под сиреневой кнопкой */
+}
+
+/* ─── ПЕРЕХОДЫ И АНИМАЦИИ ─── */
+:root {
+  /* Длительности */
+  --duration-fast: 0.2s;
+  --duration-normal: 0.3s;
+  --duration-slow: 0.5s;
+  /* Кривые */
+  --easing-default: ease;
+  --easing-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --easing-out: cubic-bezier(0.16, 1, 0.3, 1); /* «пружина» — как в модалке */
+  --easing-in: cubic-bezier(0.4, 0, 1, 1);
+  /* Готовые комбинации */
+  --transition-fast: all var(--duration-fast) var(--easing-in-out);
+  --transition-normal: all var(--duration-normal) var(--easing-in-out);
+  --transition-slow: all var(--duration-slow) var(--easing-in-out);
+  --transition-smooth: all var(--duration-normal) var(--easing-out);
+}
+
+/* ─── ОТСТУПЫ ─── */
+:root {
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 80px;
+  /* Секции */
+  --space-section-desktop: 60px;
+  --space-section-mobile: 40px;
+  /* Контейнер */
+  --container-width: 1200px;
+  --container-padding-desktop: 40px;
+  --container-padding-mobile: 16px;
+}
+
+/* ─── 2. BRAND ─── */
+/* ─── 3. BASE ─── */
+/* ─── RESET ─── */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Визуально скрытый, но доступный */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ─── 4. COMPONENTS ─── */
 /* ─── ХЛЕБНЫЕ КРОШКИ ─── */
 .breadcrumbs {
   padding: 20px 0;
@@ -969,6 +1032,94 @@
     font-size: 9px;
   }
 }
+.mega-menu-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border-top: 1px solid var(--color-border);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+  z-index: 99;
+  padding: 32px 0;
+  pointer-events: none;
+}
+
+.mega-menu-wrapper.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.mega-menu__grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.mega-menu__col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mega-menu__cat-title {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--color-primary);
+}
+
+.mega-menu__cat-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.mega-menu__cat-title a:hover {
+  color: var(--color-primary);
+}
+
+.mega-menu__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mega-menu__list li a {
+  color: var(--color-text-light);
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s;
+}
+
+.mega-menu__list li a:hover {
+  color: var(--color-primary);
+}
+
+.mega-menu__more a {
+  color: var(--color-primary) !important;
+  font-weight: 600;
+}
+
+@media (max-width: 992px) {
+  .mega-menu-wrapper {
+    display: none !important;
+  }
+}
 /* ===== HERO СЕКЦИЯ ===== */
 .hero {
   position: relative;
@@ -1304,8 +1455,6 @@
     display: none;
   }
 }
-/* Миксин для кнопок навигации слайдера */
-/* Миксин для контейнера навигации */
 /* ===== БЛОК УСЛУГ НА ГЛАВНОЙ ===== */
 .services {
   padding: 60px 0;
@@ -1783,6 +1932,8 @@
     grid-template-columns: 1fr;
   }
 }
+/* Миксин для кнопок навигации слайдера */
+/* Миксин для контейнера навигации */
 /* ─── СТРАНИЦА ВРАЧА (single-doctor) ─── */
 /* Общий контейнер для всех секций */
 .doctor-hero__inner,
@@ -8196,39 +8347,4 @@ html.vi-mode {
 html.vi-mode .site-header.is-scrolled {
   box-shadow: none !important;
   border-bottom: 2px solid #000;
-}
-
-/* Reset */
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-/* Уважение к prefers-reduced-motion — у кого в системе отключены анимации,
-   скролл остаётся мгновенным (a11y) */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
-body {
-  margin: 0;
-  font-family: "Inter", sans-serif;
-  color: var(--color-text);
-}
-
-/* Визуально скрытый, но доступный для скринридеров и SEO */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
 }
