@@ -1,48 +1,48 @@
 .documents-tabs {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: var(--space-sm);
     justify-content: center;
-    margin-top: 32px;
+    margin-top: var(--space-xl);
 }
 
 .documents-tabs__btn {
     display: inline-block;
-    padding: 8px 18px;
+    padding: var(--space-sm) 18px;
     background: var(--color-bg);
     border: 1px solid var(--color-border);
-    border-radius: 20px;
+    border-radius: var(--radius-2xl);
     color: var(--color-text);
-    font-size: 14px;
-    font-weight: 600;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
     cursor: pointer;
     white-space: nowrap;
-    transition: all 0.3s;
+    transition: var(--transition-normal);
 
     &:hover {
         background: var(--color-primary);
         border-color: var(--color-primary);
-        color: #fff;
+        color: var(--color-text-inverse);
     }
 
     &.is-active {
         background: var(--color-primary);
         border-color: var(--color-primary);
-        color: #fff;
+        color: var(--color-text-inverse);
     }
 }
 
 /* Группы документов */
 .documents-group {
-    margin-bottom: 40px;
+    margin-bottom: var(--space-40);
 }
 
 .documents-group__title {
     font-size: 22px;
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
     color: var(--color-text);
-    margin-bottom: 20px;
-    padding-bottom: 12px;
+    margin-bottom: var(--space-20);
+    padding-bottom: var(--space-12);
     border-bottom: 2px solid var(--color-primary);
 }
 
@@ -55,8 +55,8 @@
 .documents-group__item {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 16px 0;
+    gap: var(--space-12);
+    padding: var(--space-md) 0;
     border-bottom: 1px solid var(--color-border);
 }
 
@@ -65,7 +65,7 @@
 }
 
 .documents-group__number {
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
     color: var(--color-primary);
     min-width: 30px;
 }
@@ -73,11 +73,11 @@
 .documents-group__link {
     color: var(--color-text);
     text-decoration: none;
-    font-size: 16px;
-    transition: color 0.3s ease;
+    font-size: var(--font-size-md);
+    transition: color var(--duration-normal) var(--easing-default);
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--space-sm);
 }
 
 .documents-group__link:hover {
@@ -86,7 +86,7 @@
 
 .documents-group__ext {
     color: var(--color-text-light);
-    font-size: 14px;
+    font-size: var(--font-size-sm);
     text-transform: uppercase;
 }
 
@@ -98,25 +98,25 @@
 /* Адаптив */
 @media (max-width: 768px) {
     .documents-tabs {
-        gap: 8px;
-        margin-top: 24px;
+        gap: var(--space-sm);
+        margin-top: var(--space-lg);
     }
-    
+
     .documents-tabs__btn {
-        padding: 8px 16px;
-        font-size: 14px;
+        padding: var(--space-sm) var(--space-md);
+        font-size: var(--font-size-sm);
     }
-    
+
     .documents-group__title {
-        font-size: 18px;
+        font-size: var(--font-size-lg);
     }
-    
+
     .documents-group__item {
         flex-direction: column;
         align-items: flex-start;
-        gap: 8px;
+        gap: var(--space-sm);
     }
-    
+
     .documents-group__number {
         min-width: auto;
     }

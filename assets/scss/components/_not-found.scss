@@ -1,15 +1,15 @@
 /* ─── СТРАНИЦА 404 ─── */
 
 .not-found {
-    padding: 100px 0 80px;
-    background: #fff;
+    padding: 100px 0 var(--space-4xl);
+    background: var(--color-bg);
     text-align: center;
 }
 
 .not-found__inner {
     max-width: 720px;
     margin: 0 auto;
-    padding: 0 40px;
+    padding: 0 var(--container-padding-desktop);
 }
 
 .not-found__code {
@@ -25,34 +25,36 @@
 
 .not-found__title {
     font-size: 42px;
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
     color: var(--color-text);
-    margin: 0 0 20px;
-    line-height: 1.2;
+    margin: 0 0 var(--space-20);
+    line-height: var(--line-height-tight);
 }
 
 .not-found__text {
     font-size: 17px;
-    line-height: 1.7;
+    line-height: var(--line-height-relaxed);
     color: var(--color-text-light);
-    margin: 0 0 40px;
+    margin: 0 0 var(--space-40);
 }
 
 /* Поиск */
 .not-found__search {
     display: flex;
-    gap: 8px;
+    gap: var(--space-sm);
     background: var(--color-bg-light);
     border: 2px solid transparent;
-    border-radius: 12px;
-    padding: 4px 4px 4px 20px;
-    margin: 0 auto 40px;
+    border-radius: var(--radius-lg);
+    padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-20);
+    margin: 0 auto var(--space-40);
     max-width: 500px;
-    transition: border-color 0.3s, background 0.3s;
+    transition:
+        border-color var(--duration-normal) var(--easing-default),
+        background var(--duration-normal) var(--easing-default);
 
     &:focus-within {
         border-color: var(--color-primary);
-        background: #fff;
+        background: var(--color-bg);
     }
 }
 
@@ -61,7 +63,7 @@
     border: none;
     background: none;
     padding: 14px 0;
-    font-size: 16px;
+    font-size: var(--font-size-md);
     font-family: inherit;
     color: var(--color-text);
     outline: none;
@@ -81,14 +83,14 @@
     width: 48px;
     height: 48px;
     background: var(--color-primary);
-    color: #fff;
+    color: var(--color-text-inverse);
     border: none;
-    border-radius: 10px;
+    border-radius: var(--radius-10);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: background 0.3s;
+    transition: background var(--duration-normal) var(--easing-default);
 
     &:hover {
         background: var(--color-primary-dark);
@@ -99,7 +101,7 @@
 .not-found__links {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: var(--space-12);
     justify-content: center;
 }
 
@@ -107,22 +109,25 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    padding: 14px 24px;
+    padding: 14px var(--space-lg);
     background: var(--color-bg-light);
-    border-radius: 10px;
+    border-radius: var(--radius-10);
     text-decoration: none;
     color: var(--color-text);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     font-size: 15px;
-    transition: background 0.3s, color 0.3s, transform 0.3s;
+    transition:
+        background var(--duration-normal) var(--easing-default),
+        color var(--duration-normal) var(--easing-default),
+        transform var(--duration-normal) var(--easing-default);
 
     &:hover {
         background: var(--color-primary);
-        color: #fff;
+        color: var(--color-text-inverse);
         transform: translateY(-2px);
 
         .not-found__link-icon {
-            color: #fff;
+            color: var(--color-text-inverse);
         }
     }
 }
@@ -130,17 +135,17 @@
 .not-found__link-icon {
     display: inline-flex;
     color: var(--color-primary);
-    transition: color 0.3s;
+    transition: color var(--duration-normal) var(--easing-default);
 }
 
 /* ─── АДАПТИВ ─── */
 @media (max-width: 768px) {
     .not-found {
-        padding: 60px 0;
+        padding: var(--space-section-desktop) 0;
     }
 
     .not-found__inner {
-        padding: 0 16px;
+        padding: 0 var(--container-padding-mobile);
     }
 
     .not-found__code {
@@ -151,12 +156,12 @@
 
     .not-found__title {
         font-size: 28px;
-        margin-bottom: 16px;
+        margin-bottom: var(--space-md);
     }
 
     .not-found__text {
         font-size: 15px;
-        margin-bottom: 32px;
+        margin-bottom: var(--space-xl);
 
         br {
             display: none;
@@ -164,8 +169,8 @@
     }
 
     .not-found__search {
-        padding-left: 16px;
-        margin-bottom: 32px;
+        padding-left: var(--space-md);
+        margin-bottom: var(--space-xl);
     }
 
     .not-found__search-btn {
@@ -174,7 +179,7 @@
     }
 
     .not-found__link {
-        font-size: 14px;
-        padding: 12px 18px;
+        font-size: var(--font-size-sm);
+        padding: var(--space-12) 18px;
     }
 }
