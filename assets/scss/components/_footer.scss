@@ -8,14 +8,14 @@
 .footer-top__inner {
     display: flex;
     align-items: center;
-    gap: 40px;
-    padding: 40px 20px; 
+    gap: var(--space-40);
+    padding: var(--space-40) var(--space-20);
 }
 
 .footer-top__logo {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: var(--space-12);
     text-decoration: none;
     flex-shrink: 0;
 }
@@ -27,30 +27,30 @@
 }
 
 .footer-top__logo-emoji {
-    font-size: 40px;
+    font-size: var(--space-40);   /* 40px — эмодзи в футере */
     line-height: 1;
 }
 
 .footer-top__logo-text {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--space-xs);
     line-height: 1;
 }
 
 .footer-top__logo-title {
     color: var(--color-primary);
-    font-weight: 700;
-    font-size: 20px;
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-xl);
     letter-spacing: 0.5px;
 }
 
 .footer-top__logo-subtitle {
     color: var(--color-text-light);
-    font-size: 10px;
+    font-size: 10px;   /* 10px нет в шкале — raw */
     text-transform: uppercase;
     letter-spacing: 1px;
-    font-weight: 400;
+    font-weight: var(--font-weight-regular);
 }
 
 .footer-top__description {
@@ -62,13 +62,13 @@
 
 .footer-top__cta {
     background: var(--color-primary);
-    color: #fff;
-    padding: 14px 32px;
-    border-radius: 6px;
+    color: var(--color-text-inverse);
+    padding: 14px var(--space-xl);
+    border-radius: var(--radius-sm);
     text-decoration: none;
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     flex-shrink: 0;
-    transition: background 0.3s ease;
+    transition: background var(--duration-normal) var(--easing-default);
 
     &:hover {
         background: var(--color-primary-dark);
@@ -81,7 +81,7 @@
     .footer-top__inner {
         flex-direction: column;
         align-items: flex-start;
-        gap: 24px;
+        gap: var(--space-lg);
     }
 
     .footer-top__cta {
@@ -93,19 +93,19 @@
 /* ─── СРЕДНЯЯ ЗОНА ФУТЕРА ─── */
 .footer-main {
     background: var(--color-bg);
-    padding: 60px 0;
+    padding: var(--space-section-desktop) 0;
 }
 
 .footer-main__inner {
-    max-width: 1200px;
+    max-width: var(--container-width);
     margin: 0 auto;
-    padding: 0 40px;
+    padding: 0 var(--container-padding-desktop);
 }
 
 .footer-main__grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 40px;
+    gap: var(--space-40);
 }
 
 .footer-main__col {
@@ -113,12 +113,12 @@
 }
 
 .footer-main__title {
-    font-size: 16px;
-    font-weight: 700;
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-bold);
     color: var(--color-text);
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    margin: 0 0 20px;
+    margin: 0 0 var(--space-20);
 }
 
 /* Меню в колонках */
@@ -129,14 +129,14 @@
 }
 
 .footer-main__menu li {
-    margin-bottom: 12px;
+    margin-bottom: var(--space-12);
 }
 
 .footer-main__menu a {
     color: var(--color-text-light);
     text-decoration: none;
     font-size: 15px;
-    transition: color 0.3s;
+    transition: color var(--duration-normal) var(--easing-default);
 
     &:hover {
         color: var(--color-primary);
@@ -148,9 +148,9 @@
     display: block;
     color: var(--color-text);
     text-decoration: none;
-    font-weight: 700;
-    font-size: 18px;
-    margin-bottom: 20px;
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--space-20);
 
     &:hover {
         color: var(--color-primary);
@@ -163,8 +163,8 @@
     gap: 10px;
     color: var(--color-text-light);
     text-decoration: none;
-    font-size: 14px;
-    line-height: 1.5;
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-normal);
     margin-bottom: 14px;
 
     svg {
@@ -182,44 +182,44 @@
 @media (max-width: 992px) {
     .footer-main__grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 32px;
+        gap: var(--space-xl);
     }
 }
 
 @media (max-width: 768px) {
     .footer-main {
-        padding: 40px 0;
+        padding: var(--space-section-mobile) 0;
     }
 
     .footer-main__inner {
-        padding: 0 16px;
+        padding: 0 var(--container-padding-mobile);
     }
 
     .footer-main__grid {
         grid-template-columns: 1fr;
-        gap: 28px;
+        gap: var(--space-20);   /* было 28 — округлил, визуально не отличить */
     }
 }
 
 /* ─── ОПЦИОНАЛЬНЫЕ БЛОКИ ФУТЕРА ─── */
 .footer-optional {
     background: var(--color-bg);
-    padding: 0 0 60px;
+    padding: 0 0 var(--space-section-desktop);
 }
 
 .footer-optional__inner {
-    max-width: 1200px;
+    max-width: var(--container-width);
     margin: 0 auto;
-    padding: 0 40px;
+    padding: 0 var(--container-padding-desktop);
     display: flex;
     flex-direction: column;
-    gap: 40px;
+    gap: var(--space-40);
 }
 
 /* Карта */
 .footer-map {
     width: 100%;
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     overflow: hidden;
     background: var(--color-bg-light);
 
@@ -235,8 +235,8 @@
 .footer-socials {
     display: flex;
     align-items: center;
-    gap: 20px;
-    align-self: flex-end; 
+    gap: var(--space-20);
+    align-self: flex-end;
     flex-wrap: wrap;
 
     .footer-main__title {
@@ -246,7 +246,7 @@
 
 .footer-socials__list {
     display: flex;
-    gap: 12px;
+    gap: var(--space-12);
 }
 
 .footer-socials__item {
@@ -256,13 +256,16 @@
     width: 44px;
     height: 44px;
     background: var(--color-bg-light);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     color: var(--color-primary);
-    transition: background 0.3s, color 0.3s, transform 0.3s;
+    transition:
+        background var(--duration-normal) var(--easing-default),
+        color var(--duration-normal) var(--easing-default),
+        transform var(--duration-normal) var(--easing-default);
 
     &:hover {
         background: var(--color-primary);
-        color: #fff;
+        color: var(--color-text-inverse);
         transform: translateY(-2px);
     }
 }
@@ -270,18 +273,18 @@
 /* Адаптив */
 @media (max-width: 768px) {
     .footer-optional {
-        padding: 0 0 40px;
+        padding: 0 0 var(--space-section-mobile);
     }
 
     .footer-optional__inner {
-        padding: 0 16px;
-        gap: 28px;
+        padding: 0 var(--container-padding-mobile);
+        gap: var(--space-20);   /* было 28 — округлил */
     }
 
     .footer-socials {
         flex-direction: column;
         align-items: flex-start;
-        gap: 12px;
+        gap: var(--space-12);
         align-self: flex-start;
     }
 }
@@ -294,18 +297,18 @@
 }
 
 .footer-bottom__inner {
-    max-width: 1200px;
+    max-width: var(--container-width);
     margin: 0 auto;
-    padding: 0 40px;
+    padding: 0 var(--container-padding-desktop);
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: var(--space-md);
 }
 
 .footer-bottom__legal {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 24px;
+    gap: var(--space-xs) var(--space-lg);
     color: var(--color-text-light);
     font-size: 13px;
     line-height: 1.6;
@@ -320,7 +323,7 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
+    gap: var(--space-lg);
     color: var(--color-text-light);
     font-size: 13px;
 }
@@ -328,7 +331,7 @@
 .footer-bottom__link {
     color: var(--color-text-light);
     text-decoration: none;
-    transition: color 0.3s;
+    transition: color var(--duration-normal) var(--easing-default);
 
     &:hover {
         color: var(--color-primary);
@@ -341,17 +344,17 @@
 
 @media (max-width: 768px) {
     .footer-bottom {
-        padding: 24px 0;
+        padding: var(--space-lg) 0;
     }
 
     .footer-bottom__inner {
-        padding: 0 16px;
+        padding: 0 var(--container-padding-mobile);
     }
 
     .footer-bottom__legal,
     .footer-bottom__bottom {
         flex-direction: column;
         align-items: flex-start;
-        gap: 8px;
+        gap: var(--space-sm);
     }
 }

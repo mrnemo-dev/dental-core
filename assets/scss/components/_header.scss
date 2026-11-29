@@ -6,7 +6,6 @@
     background: var(--color-bg);
     width: 100%;
     overflow-anchor: none;
-    
 }
 
 /* Grid: логотип слева на две строки, меню и действия справа */
@@ -14,9 +13,9 @@
     display: grid;
     grid-template-columns: 260px 1fr auto;
     grid-template-rows: auto auto;
-    row-gap: 16px;
+    row-gap: var(--space-md);
     align-items: center;
-    padding: 16px 20px;
+    padding: var(--space-md) var(--space-20);
     position: relative;
 }
 
@@ -25,7 +24,7 @@
     content: '';
     position: absolute;
     left: 260px;
-    right: 20px;
+    right: var(--space-20);
     top: 50%;
     height: 1px;
     background: var(--color-border);
@@ -38,8 +37,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 16px;
-    padding: 20px 0;
+    gap: var(--space-md);
+    padding: var(--space-20) 0;
 }
 
 /* Бургер */
@@ -61,7 +60,7 @@
     width: 100%;
     height: 2px;
     background: var(--color-text);
-    transition: all 0.4s ease;
+    transition: all var(--duration-400) var(--easing-default);
 }
 
 .site-header__burger.is-active span:nth-child(1) {
@@ -92,19 +91,19 @@
 .site-header__logo-img {
     height: 80px;
     width: auto;
-    object-fit: contain; 
+    object-fit: contain;
 }
 
 .site-header__logo-text {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--space-xs);
     line-height: 1;
 }
 
 .site-header__logo-title {
     color: var(--color-primary);
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
     font-size: 22px;
     letter-spacing: 0.5px;
 }
@@ -114,7 +113,7 @@
     font-size: 10px;
     text-transform: uppercase;
     letter-spacing: 1px;
-    font-weight: 400;
+    font-weight: var(--font-weight-regular);
 }
 
 /* ===== МЕНЮ ===== */
@@ -122,7 +121,7 @@
 .site-header__main-nav {
     display: flex;
     align-items: center;
-    padding: 12px 0 12px 30px;
+    padding: var(--space-12) 0 var(--space-12) 30px;
     min-width: 0;
 }
 
@@ -142,7 +141,7 @@
     margin: 0;
     padding: 0;
     display: flex;
-    gap: 24px;
+    gap: var(--space-lg);
     flex: 1;
     min-width: 0;
     overflow: hidden;
@@ -158,8 +157,10 @@
 .site-header__top-menu a {
     color: var(--color-text-light);
     text-decoration: none;
-    font-size: 14px;
-    transition: color 0.4s, background-size 0.4s;
+    font-size: var(--font-size-sm);
+    transition:
+        color var(--duration-400) var(--easing-default),
+        background-size var(--duration-400) var(--easing-default);
     background-image: linear-gradient(var(--color-primary), var(--color-primary));
     background-size: 0% 2px;
     background-repeat: no-repeat;
@@ -174,11 +175,13 @@
 .site-header__main-menu a {
     color: var(--color-text);
     text-decoration: none;
-    font-weight: 700;
-    font-size: 16px;
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-md);
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    transition: color 0.3s, background-size 0.3s;
+    transition:
+        color var(--duration-normal) var(--easing-default),
+        background-size var(--duration-normal) var(--easing-default);
     background-image: linear-gradient(var(--color-primary), var(--color-primary));
     background-size: 0% 2px;
     background-repeat: no-repeat;
@@ -198,7 +201,7 @@
     align-items: center;
     justify-content: flex-end;
     gap: 10px;
-    padding: 12px 0 12px 20px;
+    padding: var(--space-12) 0 var(--space-12) var(--space-20);
     flex-shrink: 0;
 }
 
@@ -209,7 +212,7 @@
     align-items: center;
     justify-content: flex-end;
     gap: 10px;
-    padding: 12px 0 12px 20px;
+    padding: var(--space-12) 0 var(--space-12) var(--space-20);
     flex-shrink: 0;
 }
 
@@ -218,14 +221,14 @@
     align-items: center;
     gap: 6px;
     color: var(--color-text-light);
-    font-size: 14px;
+    font-size: var(--font-size-sm);
     white-space: nowrap;
 }
 
 .site-header__phone {
     color: var(--color-text);
     text-decoration: none;
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     font-size: 15px;
     white-space: nowrap;
 }
@@ -240,7 +243,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: color 0.3s;
+    transition: color var(--duration-normal) var(--easing-default);
 }
 
 .site-header__icon:hover {
@@ -249,14 +252,14 @@
 
 .site-header__cta {
     background: var(--color-primary);
-    color: #fff;
-    padding: 10px 16px;
-    border-radius: 6px;
+    color: var(--color-text-inverse);
+    padding: 10px var(--space-md);
+    border-radius: var(--radius-sm);
     text-decoration: none;
-    font-weight: 600;
-    font-size: 16px;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-md);
     white-space: nowrap;
-    transition: background 0.3s;
+    transition: background var(--duration-normal) var(--easing-default);
 }
 
 .site-header__cta:hover {
@@ -269,10 +272,10 @@
     align-items: center;
     flex-shrink: 0;
     position: relative;
-    margin-left: 12px;
+    margin-left: var(--space-12);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.2s ease;
+    transition: opacity var(--duration-fast) var(--easing-default);
 }
 
 .site-header__more.is-visible {
@@ -300,17 +303,17 @@
     position: absolute;
     top: 100%;
     right: 0;
-    margin-top: 8px;
+    margin-top: var(--space-sm);
     background: var(--color-bg);
     border: 1px solid var(--color-border);
-    border-radius: 6px;
-    padding: 12px 0;
+    border-radius: var(--radius-sm);
+    padding: var(--space-12) 0;
     min-width: 180px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow-popover);
     opacity: 0;
     visibility: hidden;
     transform: translateY(-10px);
-    transition: all 0.3s ease;
+    transition: var(--transition-normal);
     z-index: 100;
 }
 
@@ -329,13 +332,13 @@
 
 .site-header__more-dropdown a {
     display: block;
-    padding: 10px 20px;
+    padding: 10px var(--space-20);
     color: var(--color-text);
     text-decoration: none;
-    font-size: 14px;
+    font-size: var(--font-size-sm);
     text-transform: none;
-    font-weight: 400;
-    transition: color 0.3s;
+    font-weight: var(--font-weight-regular);
+    transition: color var(--duration-normal) var(--easing-default);
 }
 
 .site-header__more-dropdown a:hover {
@@ -347,7 +350,7 @@
 .site-header__mobile-actions {
     display: none;
     align-items: center;
-    gap: 12px;
+    gap: var(--space-12);
 }
 
 .site-header__mobile-icon {
@@ -360,7 +363,7 @@
     align-items: center;
     justify-content: center;
     text-decoration: none;
-    transition: color 0.3s;
+    transition: color var(--duration-normal) var(--easing-default);
 }
 
 .site-header__mobile-icon:hover {
@@ -377,7 +380,7 @@
     height: 100vh;
     background: var(--color-bg);
     z-index: 200;
-    transition: left 0.4s ease;
+    transition: left var(--duration-400) var(--easing-default);
     padding: 30px;
     overflow-y: auto;
 }
@@ -390,7 +393,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 40px;
+    margin-bottom: var(--space-40);
 }
 
 .mobile-menu__logo {
@@ -420,8 +423,8 @@
 
 .mobile-menu__logo-title {
     color: var(--color-primary);
-    font-weight: 700;
-    font-size: 18px;
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-lg);
     letter-spacing: 0.5px;
 }
 
@@ -430,15 +433,15 @@
     font-size: 9px;
     text-transform: uppercase;
     letter-spacing: 1px;
-    font-weight: 400;
+    font-weight: var(--font-weight-regular);
 }
 
 .mobile-menu__logo-placeholder {
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-size: 24px;
-    font-weight: 700;
+    gap: var(--space-sm);
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
     color: var(--color-primary);
     letter-spacing: 0.5px;
 }
@@ -472,7 +475,7 @@
 
 .mobile-menu__list {
     list-style: none;
-    margin: 0 0 24px;
+    margin: 0 0 var(--space-lg);
     padding: 0;
 }
 
@@ -485,9 +488,9 @@
     padding: 10px 0;
     color: var(--color-text);
     text-decoration: none;
-    font-size: 16px;
-    font-weight: 600;
-    transition: color 0.3s;
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
+    transition: color var(--duration-normal) var(--easing-default);
 }
 
 .mobile-menu__list a:hover {
@@ -495,34 +498,34 @@
 }
 
 .mobile-menu__nav .mobile-menu__list + .mobile-menu__list {
-    margin-top: 8px;
-    padding-top: 12px;
+    margin-top: var(--space-sm);
+    padding-top: var(--space-12);
     border-top: 1px solid var(--color-border);
 }
 
 .mobile-menu__cta {
     display: block;
     background: var(--color-primary);
-    color: #fff;
-    padding: 16px;
-    border-radius: 6px;
+    color: var(--color-text-inverse);
+    padding: var(--space-md);
+    border-radius: var(--radius-sm);
     text-decoration: none;
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     text-align: center;
-    margin-bottom: 40px;
+    margin-bottom: var(--space-40);
 }
 
 .mobile-menu__contacts {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: var(--space-md);
     margin-bottom: 30px;
 }
 
 .mobile-menu__contact {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: var(--space-12);
     color: var(--color-text);
     text-decoration: none;
     font-size: 15px;
@@ -534,7 +537,7 @@
 
 .mobile-menu__socials {
     display: flex;
-    gap: 12px;
+    gap: var(--space-12);
 }
 
 .mobile-menu__social {
@@ -544,7 +547,7 @@
     width: 44px;
     height: 44px;
     background: var(--color-bg-light);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     color: var(--color-primary);
 }
 
@@ -554,11 +557,11 @@
     left: 0;
     width: 100%;
     height: 100vh;
-    background: rgba(0, 0, 0, 0.5);
+    background: var(--color-black-50);
     z-index: 150;
     opacity: 0;
     visibility: hidden;
-    transition: all 0.4s ease;
+    transition: var(--transition-normal);
 }
 
 .mobile-overlay.is-visible {
@@ -578,8 +581,9 @@
 .site-header__top-actions {
     max-height: 80px;
     opacity: 1;
-    transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-                opacity 0.4s ease;
+    transition:
+        max-height var(--duration-slow) cubic-bezier(0.4, 0, 0.2, 1),
+        opacity var(--duration-400) var(--easing-default);
 }
 
 .site-header.is-shrunk .site-header__top-nav,
@@ -592,20 +596,20 @@
 /* КЛЮЧЕВОЕ: убираем gap между строками при схлопывании */
 .site-header.is-shrunk .site-header__grid {
     row-gap: 0;
-    padding: 4px 20px 8px;
+    padding: var(--space-xs) var(--space-20) var(--space-sm);
 }
 
 /* Скрываем линию-разделитель */
 .site-header.is-shrunk .site-header__grid::after {
     opacity: 0;
-    transition: opacity 0.3s ease;
+    transition: opacity var(--duration-normal) var(--easing-default);
 }
 
 /* Логотип: при схлопывании — только вторая строка */
 .site-header.is-shrunk .site-header__logo-wrap {
     grid-row: 2;
     align-self: center;
-    padding: 4px 0;
+    padding: var(--space-xs) 0;
 }
 
 /* Уменьшаем логотип */
@@ -624,11 +628,11 @@
 
 /* Уменьшаем padding меню и правой части */
 .site-header.is-shrunk .site-header__main-nav {
-    padding: 4px 0 4px 30px;
+    padding: var(--space-xs) 0 var(--space-xs) 30px;
 }
 
 .site-header.is-shrunk .site-header__main-actions {
-    padding: 4px 0 4px 20px;
+    padding: var(--space-xs) 0 var(--space-xs) var(--space-20);
 }
 
 /* Плавные переходы */
@@ -637,7 +641,7 @@
 .site-header__logo-img,
 .site-header__logo-title,
 .site-header__logo-subtitle {
-    transition: all 0.3s ease;
+    transition: var(--transition-normal);
 }
 
 /* Скрываем бургер на десктопе */
@@ -653,7 +657,7 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 12px 20px;
+        padding: var(--space-12) var(--space-20);
     }
 
     .site-header__grid::after {
@@ -679,15 +683,15 @@
     .site-header__logo-img {
         height: 50px;
     }
-    
+
     .site-header__logo-emoji {
         font-size: 36px;
     }
-    
+
     .site-header__logo-title {
-        font-size: 18px;
+        font-size: var(--font-size-lg);
     }
-    
+
     .site-header__logo-subtitle {
         font-size: 9px;
     }
