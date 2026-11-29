@@ -1,20 +1,20 @@
 /* ─── КАРТА САЙТА ─── */
 
 .sitemap {
-    padding: 60px 0 80px;
-    background: #fff;
+    padding: var(--space-section-desktop) 0 var(--space-4xl);
+    background: var(--color-bg);
 }
 
 .sitemap__inner {
-    max-width: 1200px;
+    max-width: var(--container-width);
     margin: 0 auto;
-    padding: 0 40px;
+    padding: 0 var(--container-padding-desktop);
 }
 
 .sitemap__grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 40px 60px;
+    gap: var(--space-40) 60px;
 }
 
 .sitemap__block {
@@ -23,18 +23,18 @@
 
 .sitemap__title {
     font-size: 26px;
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
     color: var(--color-text);
-    margin: 0 0 20px;
-    line-height: 1.3;
-    padding-bottom: 12px;
+    margin: 0 0 var(--space-20);
+    line-height: var(--line-height-snug);
+    padding-bottom: var(--space-12);
     border-bottom: 2px solid var(--color-primary);
 }
 
 .sitemap__title-link {
     color: inherit;
     text-decoration: none;
-    transition: color 0.3s;
+    transition: color var(--duration-normal) var(--easing-default);
 
     &:hover {
         color: var(--color-primary);
@@ -42,7 +42,7 @@
 }
 
 .sitemap__subblock {
-    margin-bottom: 20px;
+    margin-bottom: var(--space-20);
 
     &:last-child {
         margin-bottom: 0;
@@ -50,11 +50,11 @@
 }
 
 .sitemap__subtitle {
-    font-size: 16px;
-    font-weight: 700;
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-bold);
     color: var(--color-text);
     margin: 0 0 10px;
-    line-height: 1.3;
+    line-height: var(--line-height-snug);
 }
 
 .sitemap__list {
@@ -63,7 +63,7 @@
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: var(--space-sm);
 }
 
 .sitemap__item {
@@ -87,8 +87,8 @@
     color: var(--color-text-light);
     text-decoration: none;
     font-size: 15px;
-    line-height: 1.5;
-    transition: color 0.3s;
+    line-height: var(--line-height-normal);
+    transition: color var(--duration-normal) var(--easing-default);
 
     &:hover {
         color: var(--color-primary);
@@ -98,21 +98,21 @@
 /* ─── АДАПТИВ ─── */
 @media (max-width: 768px) {
     .sitemap {
-        padding: 40px 0 60px;
+        padding: var(--space-section-mobile) 0 var(--space-section-desktop);
     }
 
     .sitemap__inner {
-        padding: 0 16px;
+        padding: 0 var(--container-padding-mobile);
     }
 
     .sitemap__grid {
         grid-template-columns: 1fr;
-        gap: 32px;
+        gap: var(--space-xl);
     }
 
     .sitemap__title {
         font-size: 22px;
-        margin-bottom: 16px;
+        margin-bottom: var(--space-md);
     }
 
     .sitemap__subtitle {
@@ -120,6 +120,6 @@
     }
 
     .sitemap__link {
-        font-size: 14px;
+        font-size: var(--font-size-sm);
     }
 }

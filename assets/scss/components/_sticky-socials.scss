@@ -1,25 +1,25 @@
 .sticky-socials {
     position: fixed;
-    right: 20px;
-    bottom: 20px;
+    right: var(--space-20);
+    bottom: var(--space-20);
     z-index: 900;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 16px;
+    gap: var(--space-md);
 }
 
 /* === АНИМИРОВАННЫЙ ТРИГГЕР === */
 .sticky-socials__trigger {
     width: 56px;
     height: 56px;
-    background: #fff;
-    border-radius: 50%;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    background: var(--color-bg);
+    border-radius: var(--radius-full);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);   /* уникальная тень — raw */
     overflow: hidden;
     cursor: pointer;
     position: relative;
-    transition: transform 0.3s ease;
+    transition: transform var(--duration-normal) var(--easing-default);
 }
 
 .sticky-socials__trigger:hover {
@@ -34,7 +34,7 @@
     width: 100%;
     height: 100%;
     object-fit: contain;
-    padding: 12px;
+    padding: var(--space-12);
     opacity: 0;
     pointer-events: none;
 }
@@ -56,13 +56,16 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
-    margin-bottom: 12px;
-    
+    margin-bottom: var(--space-12);
+
     /* Скрыт по умолчанию */
     opacity: 0;
     visibility: hidden;
     transform: translateY(20px);
-    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+    transition:
+        opacity var(--duration-normal) var(--easing-default),
+        visibility var(--duration-normal) var(--easing-default),
+        transform var(--duration-normal) var(--easing-default);
     pointer-events: none;
 }
 
@@ -77,15 +80,15 @@
 .sticky-socials__dropdown-item {
     width: 48px;
     height: 48px;
-    background: #fff;
-    border-radius: 50%;
+    background: var(--color-bg);
+    border-radius: var(--radius-full);
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow-popover);
     text-decoration: none;
     overflow: hidden;
-    transition: transform 0.2s ease;
+    transition: transform var(--duration-fast) var(--easing-default);
 }
 
 .sticky-socials__dropdown-item img {
@@ -102,20 +105,20 @@
 .sticky-socials__close {
     width: 48px;
     height: 48px;
-    background: #9ca3af;
-    color: #fff;
+    background: var(--color-neutral-400);
+    color: var(--color-text-inverse);
     border: none;
-    border-radius: 50%;
+    border-radius: var(--radius-full);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    transition: background 0.2s ease;
+    box-shadow: var(--shadow-popover);
+    transition: background var(--duration-fast) var(--easing-default);
 }
 
 .sticky-socials__close:hover {
-    background: #6b7280;
+    background: var(--color-neutral-500);
 }
 
 /* Скрываем триггер, когда список открыт */
@@ -147,16 +150,20 @@
     width: 48px;
     height: 48px;
     background: var(--color-primary);
-    color: #fff;
+    color: var(--color-text-inverse);
     border: none;
-    border-radius: 50%;
+    border-radius: var(--radius-full);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
+    /* TODO: при смене бренда — унифицировать с --shadow-primary */
     box-shadow: 0 4px 14px rgba(139, 92, 246, 0.4);
-    transition: opacity 0.3s ease, transform 0.25s ease, background 0.2s ease;
-    
+    transition:
+        opacity var(--duration-normal) var(--easing-default),
+        transform 0.25s var(--easing-default),   /* 0.25s нет в шкале — raw */
+        background var(--duration-fast) var(--easing-default);
+
     /* Скрыта по умолчанию */
     opacity: 0;
     pointer-events: none;

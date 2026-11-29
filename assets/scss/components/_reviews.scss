@@ -1,30 +1,30 @@
 .reviews {
-    padding: 60px 0;
+    padding: var(--space-section-desktop) 0;
 }
 
 .reviews__inner {
-    max-width: 1200px;
+    max-width: var(--container-width);
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 var(--space-20);
 }
 
 .reviews__head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 32px;
-    gap: 16px;
+    margin-bottom: var(--space-xl);
+    gap: var(--space-md);
 }
 
 .reviews__title {
     font-size: 28px;
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
     color: var(--color-text);
 }
 
 .reviews__nav {
     display: flex;
-    gap: 8px;
+    gap: var(--space-sm);
     flex-shrink: 0;
 }
 
@@ -32,22 +32,22 @@
 .reviews__next {
     width: 40px;
     height: 40px;
-    border-radius: 50%;
+    border-radius: var(--radius-full);
     border: 1px solid var(--color-border);
-    background: #fff;
+    background: var(--color-bg);
     color: var(--color-text);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.3s;
+    transition: var(--transition-normal);
 }
 
 .reviews__prev:hover,
 .reviews__next:hover {
     background: var(--color-primary);
     border-color: var(--color-primary);
-    color: #fff;
+    color: var(--color-text-inverse);
 }
 
 .reviews__slider {
@@ -56,26 +56,26 @@
 
 /* Карточка отзыва */
 .review-card {
-    background: #fff;
+    background: var(--color-bg);
     border: 1px solid var(--color-border);
-    border-radius: 16px;
-    padding: 24px;
+    border-radius: var(--radius-xl);
+    padding: var(--space-lg);
     height: 100%;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: var(--space-md);
 }
 
 .review-card__head {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: var(--space-12);
 }
 
 .review-card__avatar {
     width: 52px;
     height: 52px;
-    border-radius: 50%;
+    border-radius: var(--radius-full);
     overflow: hidden;
     flex-shrink: 0;
     background: var(--color-bg-light);
@@ -91,20 +91,20 @@
 }
 
 .review-card__avatar-placeholder {
-    font-size: 20px;
-    font-weight: 700;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
     color: var(--color-primary);
 }
 
 .review-card__person {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--space-xs);
 }
 
 .review-card__name {
     font-size: 15px;
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     color: var(--color-text);
 }
 
@@ -115,17 +115,17 @@
 
 .review-card__star {
     color: var(--color-border);
-    font-size: 14px;
+    font-size: var(--font-size-sm);
     line-height: 1;
 }
 
 .review-card__star.is-filled {
-    color: #f5a623;
+    color: var(--color-star);
 }
 
 .review-card__text {
-    font-size: 14px;
-    line-height: 1.55;
+    font-size: var(--font-size-sm);
+    line-height: 1.55;   /* 1.55 нет в шкале — raw */
     color: var(--color-text-light);
     flex: 1;
     display: -webkit-box;
@@ -138,7 +138,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: var(--space-12);
     flex-wrap: wrap;
 }
 
@@ -151,7 +151,7 @@
     font-size: 13px;
     color: var(--color-primary);
     text-decoration: none;
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
 }
 
 .review-card__link:hover {
@@ -162,13 +162,13 @@
 .reviews-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    margin-top: 32px;
+    gap: var(--space-lg);
+    margin-top: var(--space-xl);
 }
 
 .reviews__empty {
     color: var(--color-text-light);
-    padding: 40px 0;
+    padding: var(--space-40) 0;
     text-align: center;
 }
 
@@ -179,5 +179,5 @@
 
 @media (max-width: 600px) {
     .reviews-grid { grid-template-columns: 1fr; }
-    .reviews { padding: 40px 0; }
+    .reviews { padding: var(--space-40) 0; }
 }

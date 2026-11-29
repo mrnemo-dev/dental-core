@@ -8,20 +8,26 @@
     /* Текст */
     --color-text: #2C3E50;
     --color-text-light: #7F8C8D;
+    --color-text-muted: #999999;
     --color-text-inverse: #FFFFFF;
-    --color-text-muted: #999;
 
     /* Фоны */
     --color-bg: #FFFFFF;
     --color-bg-light: #F5F7F8;
     --color-bg-dark: #1A1A1A;
+    --color-bg-placeholder: #E5E7EB;    /* серые заглушки изображений */
+
+    /* Нейтральные (серые) */
+    --color-neutral-400: #9CA3AF;
+    --color-neutral-500: #6B7280;
 
     /* Границы */
     --color-border: #E5E7EB;
     --color-border-strong: #D1D5DB;
 
-    /* Семантические (для акцентов — успех/ошибка) */
+    /* Семантические */
     --color-success: #10B981;
     --color-danger: #EF4444;
     --color-warning: #F59E0B;
+    --color-star: #F5A623;               /* золотой для звёзд рейтинга */
 }
