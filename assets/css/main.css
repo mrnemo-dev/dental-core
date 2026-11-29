@@ -19,6 +19,7 @@
   --color-text: #2C3E50;
   --color-text-light: #7F8C8D;
   --color-text-inverse: #FFFFFF;
+  --color-text-muted: #999;
   /* Фоны */
   --color-bg: #FFFFFF;
   --color-bg-light: #F5F7F8;
@@ -52,6 +53,7 @@
   /* Межстрочные */
   --line-height-tight: 1.2;
   --line-height-snug: 1.3;
+  --line-height-medium: 1.4;
   --line-height-normal: 1.5;
   --line-height-relaxed: 1.7;
   /* Насыщенность */
@@ -106,7 +108,7 @@
   --space-sm: 8px;
   --space-12: 12px;
   --space-md: 16px;
-  --space-20: 20px
+  --space-20: 20px;
   --space-lg: 24px;
   --space-xl: 32px;
   --space-40: 40px;
@@ -4500,20 +4502,20 @@ img {
   bottom: 0;
   left: 0;
   right: 0;
-  background: #fff;
+  background: var(--color-bg);
   border-top: 1px solid var(--color-border);
-  padding: 12px 20px;
+  padding: var(--space-12) var(--space-20);
   z-index: 90;
   text-align: center;
 }
 
 .disclaimer-bar__text {
   margin: 0;
-  font-size: 24px;
+  font-size: var(--font-size-2xl);
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: #999;
-  line-height: 1.4;
+  color: var(--color-text-muted);
+  line-height: var(--line-height-medium);
 }
 
 /* Мобила: бар в потоке после футера, не фиксированный */
@@ -4521,10 +4523,10 @@ img {
   .disclaimer-bar {
     position: static;
     border-top: 1px solid var(--color-border);
-    padding: 12px 16px;
+    padding: var(--space-12) var(--space-md);
   }
   .disclaimer-bar__text {
-    font-size: 10px;
+    font-size: 10px; /* 10px нет в шкале — raw */
   }
 }
 /* ─── СТРАНИЦА ЦЕН ─── */
@@ -5347,17 +5349,17 @@ img {
 .faq {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  max-width: 900px;
-  margin: 32px auto 0;
+  gap: var(--space-12);
+  max-width: 900px; /* 900px — уникальный, не токен */
+  margin: var(--space-xl) auto 0;
 }
 
 .faq__item {
-  background: #fff;
-  border-radius: 12px;
+  background: var(--color-bg);
+  border-radius: var(--radius-lg);
   border: 1px solid var(--color-border);
   overflow: hidden;
-  transition: border-color 0.3s;
+  transition: border-color var(--duration-normal) var(--easing-default);
 }
 
 .faq__item.is-open {
@@ -5368,18 +5370,18 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--space-md);
   width: 100%;
-  padding: 20px 24px;
+  padding: var(--space-20) var(--space-lg);
   background: none;
   border: none;
   cursor: pointer;
   text-align: left;
-  font-size: 16px;
-  font-weight: 600;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
   color: var(--color-text);
   font-family: inherit;
-  transition: color 0.3s;
+  transition: color var(--duration-normal) var(--easing-default);
 }
 .faq__question:hover {
   color: var(--color-primary);
@@ -5388,7 +5390,7 @@ img {
 .faq__icon {
   flex-shrink: 0;
   color: var(--color-text-light);
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s;
+  transition: transform var(--duration-slow) var(--easing-out), color var(--duration-normal) var(--easing-default);
 }
 
 .faq__item.is-open .faq__icon {
@@ -5400,7 +5402,7 @@ img {
 .faq__answer {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: grid-template-rows var(--duration-slow) var(--easing-out);
 }
 
 .faq__item.is-open .faq__answer {
@@ -5413,17 +5415,17 @@ img {
 }
 
 .faq__answer-content {
-  padding: 0 24px 20px;
-  font-size: 15px;
-  line-height: 1.7;
+  padding: 0 var(--space-lg) var(--space-20);
+  font-size: 15px; /* 15px нет в шкале — raw */
+  line-height: var(--line-height-relaxed);
   color: var(--color-text);
 }
 .faq__answer-content p {
-  margin: 0 0 12px;
+  margin: 0 0 var(--space-12);
 }
 .faq__answer-content ul, .faq__answer-content ol {
-  margin: 0 0 12px;
-  padding-left: 20px;
+  margin: 0 0 var(--space-12);
+  padding-left: var(--space-20);
 }
 .faq__answer-content p:last-child {
   margin-bottom: 0;
@@ -5431,8 +5433,8 @@ img {
 .faq__answer-content img {
   max-width: 100%;
   height: auto;
-  border-radius: 8px;
-  margin: 12px 0;
+  border-radius: var(--radius-md);
+  margin: var(--space-12) 0;
 }
 .faq__answer-content a {
   color: var(--color-primary);
@@ -5447,16 +5449,16 @@ img {
 }
 @media (max-width: 768px) {
   .faq {
-    margin-top: 24px;
-    gap: 8px;
+    margin-top: var(--space-lg);
+    gap: var(--space-sm);
   }
   .faq__question {
-    padding: 16px 20px;
+    padding: var(--space-md) var(--space-20);
     font-size: 15px;
   }
   .faq__answer-content {
-    padding: 0 20px 16px;
-    font-size: 14px;
+    padding: 0 var(--space-20) var(--space-md);
+    font-size: var(--font-size-sm);
   }
 }
 .sticky-socials {

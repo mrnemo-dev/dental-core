@@ -4,20 +4,20 @@
     bottom: 0;
     left: 0;
     right: 0;
-    background: #fff;
+    background: var(--color-bg);
     border-top: 1px solid var(--color-border);
-    padding: 12px 20px;
+    padding: var(--space-12) var(--space-20);
     z-index: 90;
     text-align: center;
 }
 
 .disclaimer-bar__text {
     margin: 0;
-    font-size: 24px;
+    font-size: var(--font-size-2xl);
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    color: #999;
-    line-height: 1.4;
+    color: var(--color-text-muted);
+    line-height: var(--line-height-medium);
 }
 
 /* Мобила: бар в потоке после футера, не фиксированный */
@@ -25,10 +25,10 @@
     .disclaimer-bar {
         position: static;
         border-top: 1px solid var(--color-border);
-        padding: 12px 16px;
+        padding: var(--space-12) var(--space-md);
     }
 
     .disclaimer-bar__text {
-        font-size: 10px;
+        font-size: 10px;   /* 10px нет в шкале — raw */
     }
 }
