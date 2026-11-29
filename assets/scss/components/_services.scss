@@ -1,13 +1,13 @@
 /* ===== БЛОК УСЛУГ НА ГЛАВНОЙ ===== */
 .services {
-    padding: 60px 0;
+    padding: var(--space-section-desktop) 0;
     background: var(--color-bg);
 }
 
 .services__container {
-    max-width: 1200px;
+    max-width: var(--container-width);
     margin: 0 auto;
-    padding: 0 40px;
+    padding: 0 var(--container-padding-desktop);
 }
 
 /* Шапка: заголовок слева, ссылка справа */
@@ -15,20 +15,20 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 40px;
-    margin-bottom: 40px;
+    gap: var(--space-40);
+    margin-bottom: var(--space-40);
 }
 
 .services__title {
     font-size: 36px;
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
     color: var(--color-text);
-    margin: 0 0 12px;
-    line-height: 1.2;
+    margin: 0 0 var(--space-12);
+    line-height: var(--line-height-tight);
 }
 
 .services__subtitle {
-    font-size: 16px;
+    font-size: var(--font-size-md);
     color: var(--color-text-light);
     line-height: 1.6;
     margin: 0;
@@ -38,18 +38,18 @@
 .services__all-link {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--space-sm);
     color: var(--color-text);
     text-decoration: none;
     font-size: 15px;
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     white-space: nowrap;
-    transition: color 0.3s;
+    transition: color var(--duration-normal) var(--easing-default);
     flex-shrink: 0;
 }
 
 .services__all-link svg {
-    transition: transform 0.3s;
+    transition: transform var(--duration-normal) var(--easing-default);
 }
 
 .services__all-link:hover {
@@ -64,7 +64,7 @@
 .services__grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
+    gap: var(--space-lg);
 }
 
 /* Карточка */
@@ -72,15 +72,17 @@
     display: flex;
     flex-direction: column;
     background: var(--color-bg-light);
-    border-radius: 12px;
-    padding: 24px;
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
     text-decoration: none;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition:
+        transform var(--duration-normal) var(--easing-default),
+        box-shadow var(--duration-normal) var(--easing-default);
 }
 
 .services__card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    box-shadow: var(--shadow-card);
 }
 
 /* Верх карточки: превью + стрелка */
@@ -88,7 +90,7 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    margin-bottom: 20px;
+    margin-bottom: var(--space-20);
 }
 
 .services__preview {
@@ -104,7 +106,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
 }
 
 .services__preview-icon {
@@ -120,23 +122,28 @@
     justify-content: center;
     width: 36px;
     height: 36px;
-    border-radius: 50%;
+    border-radius: var(--radius-full);
     color: var(--color-text-light);
-    transition: color 0.3s, background 0.3s, transform 0.3s;
+    transition:
+        color var(--duration-normal) var(--easing-default),
+        background var(--duration-normal) var(--easing-default),
+        transform var(--duration-normal) var(--easing-default);
 }
 
 .services__card:hover .services__arrow {
     color: var(--color-primary);
+    /* TODO: RGB (139,92,246) не совпадает с --color-primary (139,127,212). 
+       Оставлено как было; выровнять при создании brand pack. */
     background: rgba(139, 92, 246, 0.1);
     transform: translateX(3px);
 }
 
 .services__card-title {
-    font-size: 20px;
-    font-weight: 700;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
     color: var(--color-text);
-    margin: 0 0 12px;
-    transition: color 0.3s;
+    margin: 0 0 var(--space-12);
+    transition: color var(--duration-normal) var(--easing-default);
 }
 
 .services__card:hover .services__card-title {
@@ -145,9 +152,9 @@
 
 /* Подпункты через точку */
 .services__card-sub {
-    font-size: 14px;
+    font-size: var(--font-size-sm);
     color: var(--color-text-light);
-    line-height: 1.7;
+    line-height: var(--line-height-relaxed);
     margin: 0;
 }
 
@@ -165,18 +172,21 @@
     justify-content: center;
     width: 56px;
     height: 56px;
-    margin: 32px auto 0;
+    margin: var(--space-xl) auto 0;
     background: var(--color-bg-light);
     border: none;
-    border-radius: 50%;
+    border-radius: var(--radius-full);
     color: var(--color-text);
     cursor: pointer;
-    transition: background 0.3s, color 0.3s, transform 0.3s;
+    transition:
+        background var(--duration-normal) var(--easing-default),
+        color var(--duration-normal) var(--easing-default),
+        transform var(--duration-normal) var(--easing-default);
 }
 
 .services__toggle:hover {
     background: var(--color-primary);
-    color: #fff;
+    color: var(--color-text-inverse);
 }
 
 .services__grid.is-expanded .services__card.is-hidden {
@@ -190,14 +200,14 @@
 }
 
 .services__toggle svg {
-    transition: transform 0.3s;
+    transition: transform var(--duration-normal) var(--easing-default);
 }
 
 /* ===== АДАПТИВ ===== */
 @media (max-width: 992px) {
     .services__grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 20px;
+        gap: var(--space-20);
     }
 
     .services__title {
@@ -211,12 +221,12 @@
     }
 
     .services__container {
-        padding: 0 16px;
+        padding: 0 var(--container-padding-mobile);
     }
 
     .services__header {
         flex-direction: column;
-        gap: 16px;
+        gap: var(--space-md);
         margin-bottom: 28px;
     }
 
@@ -225,19 +235,19 @@
     }
 
     .services__subtitle {
-        font-size: 14px;
+        font-size: var(--font-size-sm);
     }
 
     .services__grid {
         grid-template-columns: 1fr;
-        gap: 16px;
+        gap: var(--space-md);
     }
 
     .services__card {
-        padding: 20px;
+        padding: var(--space-20);
     }
 
     .services__card-title {
-        font-size: 18px;
+        font-size: var(--font-size-lg);
     }
 }
