@@ -24,7 +24,7 @@
   --color-bg: #FFFFFF;
   --color-bg-light: #F5F7F8;
   --color-bg-dark: #1A1A1A;
-  --color-bg-placeholder: #E5E7EB; /* серые заглушки изображений */
+  --color-bg-placeholder: #E5E7EB;
   /* Нейтральные (серые) */
   --color-neutral-400: #9CA3AF;
   --color-neutral-500: #6B7280;
@@ -35,7 +35,18 @@
   --color-success: #10B981;
   --color-danger: #EF4444;
   --color-warning: #F59E0B;
-  --color-star: #F5A623; /* золотой для звёзд рейтинга */
+  --color-star: #F5A623;
+  /* Прозрачные белые (оверлеи, текст на тёмном) */
+  --color-white-95: rgba(255, 255, 255, 0.95);
+  --color-white-90: rgba(255, 255, 255, 0.9);
+  --color-white-50: rgba(255, 255, 255, 0.5);
+  --color-white-40: rgba(255, 255, 255, 0.4);
+  --color-white-20: rgba(255, 255, 255, 0.2);
+  /* Прозрачные чёрные (оверлеи) */
+  --color-black-70: rgba(0, 0, 0, 0.7);
+  --color-black-60: rgba(0, 0, 0, 0.6);
+  --color-black-40: rgba(0, 0, 0, 0.4);
+  --color-black-10: rgba(0, 0, 0, 0.1);
 }
 
 /* ─── ТИПОГРАФИКА ─── */
@@ -1186,15 +1197,15 @@ img {
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(to right, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.4) 50%, rgba(0, 0, 0, 0.1) 100%);
+  background: linear-gradient(to right, var(--color-black-70) 0%, var(--color-black-40) 50%, var(--color-black-10) 100%);
 }
 
 .hero__content {
   position: relative;
   z-index: 2;
-  max-width: 1200px;
+  max-width: var(--container-width);
   margin: 0 auto;
-  padding: 0 40px;
+  padding: 0 var(--container-padding-desktop);
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -1203,42 +1214,42 @@ img {
 }
 
 .hero__title {
-  color: #fff;
+  color: var(--color-text-inverse);
   font-size: 56px;
-  font-weight: 700;
-  line-height: 1.2;
-  margin-bottom: 24px;
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  margin-bottom: var(--space-lg);
   max-width: 700px;
 }
 
 .hero__subtitle {
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 20px;
-  line-height: 1.6;
-  margin-bottom: 40px;
+  color: var(--color-white-90);
+  font-size: var(--font-size-xl);
+  line-height: 1.6; /* 1.6 нет в шкале — raw */
+  margin-bottom: var(--space-40);
   max-width: 600px;
 }
 
 .hero__buttons {
   display: flex;
-  gap: 16px;
+  gap: var(--space-md);
   flex-wrap: wrap;
 }
 
 .hero__btn {
   display: inline-block;
-  padding: 16px 32px;
-  font-size: 16px;
-  font-weight: 600;
+  padding: var(--space-md) var(--space-xl);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
   text-decoration: none;
-  border-radius: 6px;
-  transition: all 0.3s ease;
+  border-radius: var(--radius-sm);
+  transition: var(--transition-normal);
   cursor: pointer;
 }
 
 .hero__btn--primary {
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-text-inverse);
   border: 2px solid var(--color-primary);
 }
 
@@ -1249,24 +1260,24 @@ img {
 
 .hero__btn--secondary {
   background: transparent;
-  color: #fff;
-  border: 2px solid #fff;
+  color: var(--color-text-inverse);
+  border: 2px solid var(--color-text-inverse);
 }
 
 .hero__btn--secondary:hover {
-  background: #fff;
+  background: var(--color-text-inverse);
   color: var(--color-text);
 }
 
 /* ===== НАВИГАЦИЯ HERO ===== */
 .hero__pagination {
-  bottom: 40px !important;
+  bottom: var(--space-40) !important;
 }
 
 .hero__pagination .swiper-pagination-bullet {
   width: 12px;
   height: 12px;
-  background: rgba(255, 255, 255, 0.5);
+  background: var(--color-white-50);
   opacity: 1;
 }
 
@@ -1281,7 +1292,7 @@ img {
   width: 100%;
   display: flex;
   justify-content: space-between;
-  padding: 0 20px;
+  padding: 0 var(--space-20);
   pointer-events: none;
   z-index: 10;
 }
@@ -1291,12 +1302,12 @@ img {
   pointer-events: auto !important;
   width: 50px !important;
   height: 50px !important;
-  background: rgba(255, 255, 255, 0.2) !important;
+  background: var(--color-white-20) !important;
   border: none !important;
-  border-radius: 50% !important;
-  color: #fff !important;
+  border-radius: var(--radius-full) !important;
+  color: var(--color-text-inverse) !important;
   cursor: pointer !important;
-  transition: background 0.3s !important;
+  transition: background var(--duration-normal) var(--easing-default) !important;
   /* КЛЮЧЕВОЕ: перебиваем скрытие от Swiper */
   display: flex !important;
   align-items: center !important;
@@ -1307,21 +1318,21 @@ img {
 
 .hero__prev:hover,
 .hero__next:hover {
-  background: rgba(255, 255, 255, 0.4) !important;
+  background: var(--color-white-40) !important;
 }
 
 /* КЛЮЧЕВОЕ: перебиваем SVG-стрелки Swiper 11 и возвращаем твои символы */
 .hero__prev::after,
 .hero__next::after {
-  font-family: inherit !important; /* Сбрасываем шрифт иконок Swiper */
-  font-size: 28px !important; /* Чуть крупнее для лучшей видимости */
+  font-family: inherit !important;
+  font-size: 28px !important;
   font-weight: bold !important;
   line-height: 1 !important;
 }
 
 .hero__prev::after {
   content: "‹" !important;
-  margin-right: 4px; /* Визуальная центровка символа */
+  margin-right: 4px;
 }
 
 .hero__next::after {
@@ -1339,7 +1350,7 @@ img {
     font-size: 40px;
   }
   .hero__subtitle {
-    font-size: 18px;
+    font-size: var(--font-size-lg);
   }
 }
 .hero__slide {
@@ -1385,7 +1396,7 @@ img {
     background-position: center !important;
   }
   .hero__content {
-    padding: 40px 20px;
+    padding: var(--space-40) var(--space-20);
     align-items: center;
     text-align: center;
     justify-content: center;
@@ -1399,8 +1410,8 @@ img {
     max-width: 100%;
   }
   .hero__btn {
-    padding: 12px 24px;
-    font-size: 14px;
+    padding: var(--space-12) var(--space-lg);
+    font-size: var(--font-size-sm);
   }
   /* Скрываем стрелки и точки на мобильном */
   .hero__nav,
@@ -3828,9 +3839,9 @@ img {
 .appointment {
   scroll-margin-top: 80px;
   position: relative;
-  padding: 80px 0;
+  padding: var(--space-4xl) 0;
   overflow: hidden;
-  color: #fff;
+  color: var(--color-text-inverse);
 }
 
 .appointment__bg {
@@ -3851,6 +3862,9 @@ img {
   left: 0;
   width: 100%;
   height: 100%;
+  /* TODO: градиент на старых цветах (139,92,246) и (124,58,237) —
+     не совпадает с текущим --color-primary. Заменить при создании brand pack
+     на rgba(var(--color-primary-rgb), 0.85) / rgba(var(--color-primary-dark-rgb), 0.75). */
   background: linear-gradient(135deg, rgba(139, 92, 246, 0.85), rgba(124, 58, 237, 0.75));
   z-index: 1;
 }
@@ -3858,45 +3872,45 @@ img {
 .appointment__container {
   position: relative;
   z-index: 2;
-  max-width: 1200px;
+  max-width: var(--container-width);
   margin: 0 auto;
-  padding: 0 40px;
+  padding: 0 var(--container-padding-desktop);
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 60px;
+  gap: var(--space-section-desktop); /* 60px */
   align-items: center;
 }
 
 .appointment__title {
   font-size: 40px;
-  font-weight: 700;
-  margin: 0 0 16px;
-  line-height: 1.2;
+  font-weight: var(--font-weight-bold);
+  margin: 0 0 var(--space-md);
+  line-height: var(--line-height-tight);
 }
 
 .appointment__text {
-  font-size: 16px;
+  font-size: var(--font-size-md);
   line-height: 1.6;
   opacity: 0.9;
   margin: 0;
 }
 
 .appointment__form {
-  background: rgba(255, 255, 255, 0.95);
-  padding: 32px;
-  border-radius: 16px;
+  background: var(--color-white-95);
+  padding: var(--space-xl);
+  border-radius: var(--radius-xl);
   color: var(--color-text);
 }
 
 .appointment__row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-bottom: 16px;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
 }
 
 .appointment__field {
-  margin-bottom: 16px;
+  margin-bottom: var(--space-md);
 }
 
 .appointment__field--full {
@@ -3905,25 +3919,25 @@ img {
 
 .appointment__field label {
   display: block;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
   margin-bottom: 6px;
   color: var(--color-text);
 }
 
 .appointment__field .required {
-  color: #ef4444;
+  color: var(--color-danger);
 }
 
 .appointment__field input,
 .appointment__field textarea {
   width: 100%;
-  padding: 12px 16px;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
+  padding: var(--space-12) var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
   font-size: 15px;
   font-family: inherit;
-  transition: border-color 0.3s;
+  transition: border-color var(--duration-normal) var(--easing-default);
   box-sizing: border-box;
 }
 
@@ -3934,7 +3948,7 @@ img {
 }
 
 .appointment__consent {
-  margin: 20px 0;
+  margin: var(--space-20) 0;
 }
 
 .checkbox {
@@ -3960,15 +3974,15 @@ img {
 
 .appointment__submit {
   width: 100%;
-  padding: 16px;
+  padding: var(--space-md);
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-text-inverse);
   border: none;
-  border-radius: 8px;
-  font-size: 16px;
-  font-weight: 600;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
   cursor: pointer;
-  transition: background 0.3s;
+  transition: background var(--duration-normal) var(--easing-default);
 }
 
 .appointment__submit:hover {
@@ -3976,8 +3990,8 @@ img {
 }
 
 .appointment__message {
-  margin-top: 12px;
-  font-size: 14px;
+  margin-top: var(--space-12);
+  font-size: var(--font-size-sm);
   text-align: center;
 }
 
@@ -3992,11 +4006,11 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: var(--space-20);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
+  transition: opacity var(--duration-normal) var(--easing-default), visibility var(--duration-normal) var(--easing-default);
 }
 
 .appointment-modal.is-open {
@@ -4011,22 +4025,22 @@ img {
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.6);
+  background: var(--color-black-60);
   backdrop-filter: blur(4px);
 }
 
 .appointment-modal__content {
   position: relative;
-  background: #fff;
-  border-radius: 16px;
-  padding: 40px;
+  background: var(--color-bg);
+  border-radius: var(--radius-xl);
+  padding: var(--space-40);
   max-width: 700px;
   width: 100%;
   max-height: 90vh;
   overflow-y: auto;
   z-index: 1;
   transform: translateY(20px) scale(0.96);
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.4s var(--easing-out); /* 0.4s нет в шкале — raw */
 }
 
 .appointment-modal.is-open .appointment-modal__content {
@@ -4043,8 +4057,8 @@ img {
 }
 .appointment-modal__close {
   position: absolute;
-  top: 16px;
-  right: 16px;
+  top: var(--space-md);
+  right: var(--space-md);
   width: 36px;
   height: 36px;
   background: none;
@@ -4054,8 +4068,8 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  transition: background 0.3s;
+  border-radius: var(--radius-full);
+  transition: background var(--duration-normal) var(--easing-default);
 }
 
 .appointment-modal__close:hover {
@@ -4064,26 +4078,26 @@ img {
 
 .appointment-modal__title {
   font-size: 28px;
-  font-weight: 700;
-  margin: 0 0 12px;
+  font-weight: var(--font-weight-bold);
+  margin: 0 0 var(--space-12);
   color: var(--color-text);
 }
 
 .appointment-modal__text {
   font-size: 15px;
   color: var(--color-text-light);
-  margin: 0 0 24px;
+  margin: 0 0 var(--space-lg);
   line-height: 1.6;
 }
 
 .appointment-modal__row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: var(--space-md);
 }
 
 .appointment-modal__field {
-  margin-bottom: 16px;
+  margin-bottom: var(--space-md);
 }
 
 .appointment-modal__field--full {
@@ -4092,17 +4106,17 @@ img {
 
 .appointment-modal__field label {
   display: block;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
   margin-bottom: 6px;
 }
 
 .appointment-modal__field input,
 .appointment-modal__field textarea {
   width: 100%;
-  padding: 12px 16px;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
+  padding: var(--space-12) var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
   font-size: 15px;
   font-family: inherit;
   box-sizing: border-box;
@@ -4116,22 +4130,22 @@ img {
 
 .appointment-modal__submit {
   width: 100%;
-  padding: 16px;
+  padding: var(--space-md);
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-text-inverse);
   border: none;
-  border-radius: 8px;
-  font-size: 16px;
-  font-weight: 600;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
   cursor: pointer;
-  margin-top: 8px;
+  margin-top: var(--space-sm);
 }
 
 /* Адаптив */
 @media (max-width: 992px) {
   .appointment__container {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: var(--space-40);
   }
   .appointment__bg {
     background-attachment: scroll; /* Параллакс отключаем на мобильных — лагает */
@@ -4139,23 +4153,23 @@ img {
 }
 @media (max-width: 768px) {
   .appointment {
-    padding: 50px 0;
+    padding: 50px 0; /* 50 нет в шкале — raw */
   }
   .appointment__container {
-    padding: 0 16px;
+    padding: 0 var(--container-padding-mobile);
   }
   .appointment__title {
     font-size: 28px;
   }
   .appointment__form {
-    padding: 24px;
+    padding: var(--space-lg);
   }
   .appointment__row,
   .appointment-modal__row {
     grid-template-columns: 1fr;
   }
   .appointment-modal__content {
-    padding: 24px;
+    padding: var(--space-lg);
   }
   .appointment-modal__title {
     font-size: 22px;
@@ -4164,12 +4178,12 @@ img {
 /* Визуальная валидация телефона */
 .appointment__field input[type=tel].is-invalid,
 .appointment-modal__field input[type=tel].is-invalid {
-  border-color: #ef4444;
+  border-color: var(--color-danger);
 }
 
 .appointment__field input[type=tel].is-valid,
 .appointment-modal__field input[type=tel].is-valid {
-  border-color: #10b981;
+  border-color: var(--color-success);
 }
 
 /* ─── ВЕРХНЯЯ ЗОНА ФУТЕРА ─── */

@@ -27,18 +27,18 @@
     height: 100%;
     background: linear-gradient(
         to right,
-        rgba(0, 0, 0, 0.7) 0%,
-        rgba(0, 0, 0, 0.4) 50%,
-        rgba(0, 0, 0, 0.1) 100%
+        var(--color-black-70) 0%,
+        var(--color-black-40) 50%,
+        var(--color-black-10) 100%
     );
 }
 
 .hero__content {
     position: relative;
     z-index: 2;
-    max-width: 1200px;
+    max-width: var(--container-width);
     margin: 0 auto;
-    padding: 0 40px;
+    padding: 0 var(--container-padding-desktop);
     height: 100%;
     display: flex;
     flex-direction: column;
@@ -47,42 +47,42 @@
 }
 
 .hero__title {
-    color: #fff;
+    color: var(--color-text-inverse);
     font-size: 56px;
-    font-weight: 700;
-    line-height: 1.2;
-    margin-bottom: 24px;
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+    margin-bottom: var(--space-lg);
     max-width: 700px;
 }
 
 .hero__subtitle {
-    color: rgba(255, 255, 255, 0.9);
-    font-size: 20px;
-    line-height: 1.6;
-    margin-bottom: 40px;
+    color: var(--color-white-90);
+    font-size: var(--font-size-xl);
+    line-height: 1.6;   /* 1.6 нет в шкале — raw */
+    margin-bottom: var(--space-40);
     max-width: 600px;
 }
 
 .hero__buttons {
     display: flex;
-    gap: 16px;
+    gap: var(--space-md);
     flex-wrap: wrap;
 }
 
 .hero__btn {
     display: inline-block;
-    padding: 16px 32px;
-    font-size: 16px;
-    font-weight: 600;
+    padding: var(--space-md) var(--space-xl);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
     text-decoration: none;
-    border-radius: 6px;
-    transition: all 0.3s ease;
+    border-radius: var(--radius-sm);
+    transition: var(--transition-normal);
     cursor: pointer;
 }
 
 .hero__btn--primary {
     background: var(--color-primary);
-    color: #fff;
+    color: var(--color-text-inverse);
     border: 2px solid var(--color-primary);
 }
 
@@ -93,24 +93,24 @@
 
 .hero__btn--secondary {
     background: transparent;
-    color: #fff;
-    border: 2px solid #fff;
+    color: var(--color-text-inverse);
+    border: 2px solid var(--color-text-inverse);
 }
 
 .hero__btn--secondary:hover {
-    background: #fff;
+    background: var(--color-text-inverse);
     color: var(--color-text);
 }
 
 /* ===== НАВИГАЦИЯ HERO ===== */
 .hero__pagination {
-    bottom: 40px !important;
+    bottom: var(--space-40) !important;
 }
 
 .hero__pagination .swiper-pagination-bullet {
     width: 12px;
     height: 12px;
-    background: rgba(255, 255, 255, 0.5);
+    background: var(--color-white-50);
     opacity: 1;
 }
 
@@ -125,7 +125,7 @@
     width: 100%;
     display: flex;
     justify-content: space-between;
-    padding: 0 20px;
+    padding: 0 var(--space-20);
     pointer-events: none;
     z-index: 10;
 }
@@ -135,13 +135,13 @@
     pointer-events: auto !important;
     width: 50px !important;
     height: 50px !important;
-    background: rgba(255, 255, 255, 0.2) !important;
+    background: var(--color-white-20) !important;
     border: none !important;
-    border-radius: 50% !important;
-    color: #fff !important;
+    border-radius: var(--radius-full) !important;
+    color: var(--color-text-inverse) !important;
     cursor: pointer !important;
-    transition: background 0.3s !important;
-    
+    transition: background var(--duration-normal) var(--easing-default) !important;
+
     /* КЛЮЧЕВОЕ: перебиваем скрытие от Swiper */
     display: flex !important;
     align-items: center !important;
@@ -152,21 +152,21 @@
 
 .hero__prev:hover,
 .hero__next:hover {
-    background: rgba(255, 255, 255, 0.4) !important;
+    background: var(--color-white-40) !important;
 }
 
 /* КЛЮЧЕВОЕ: перебиваем SVG-стрелки Swiper 11 и возвращаем твои символы */
 .hero__prev::after,
 .hero__next::after {
-    font-family: inherit !important; /* Сбрасываем шрифт иконок Swiper */
-    font-size: 28px !important;      /* Чуть крупнее для лучшей видимости */
+    font-family: inherit !important;
+    font-size: 28px !important;
     font-weight: bold !important;
     line-height: 1 !important;
 }
 
 .hero__prev::after {
     content: '‹' !important;
-    margin-right: 4px; /* Визуальная центровка символа */
+    margin-right: 4px;
 }
 
 .hero__next::after {
@@ -180,13 +180,13 @@
         height: 70vh;
         min-height: 500px;
     }
-    
+
     .hero__title {
         font-size: 40px;
     }
-    
+
     .hero__subtitle {
-        font-size: 18px;
+        font-size: var(--font-size-lg);
     }
 }
 
@@ -204,7 +204,7 @@
     .hero__slide {
         animation: kenBurns 8s ease-out infinite alternate;
     }
-    
+
     .hero__slide:not(.swiper-slide-active) {
         animation-play-state: paused;
     }
@@ -227,45 +227,43 @@
 }
 
 
-
 @media (max-width: 768px) {
     .hero {
         height: auto;
         min-height: 0;
     }
-    
+
     .hero__slide {
         height: 350px;
         background-size: cover !important;
         background-position: center !important;
     }
-    
+
     .hero__content {
-        padding: 40px 20px;
+        padding: var(--space-40) var(--space-20);
         align-items: center;
         text-align: center;
         justify-content: center;
     }
-    
+
     .hero__title {
         font-size: 28px;
         max-width: 100%;
     }
-    
+
     .hero__subtitle {
         font-size: 15px;
         max-width: 100%;
     }
-    
+
     .hero__btn {
-        padding: 12px 24px;
-        font-size: 14px;
+        padding: var(--space-12) var(--space-lg);
+        font-size: var(--font-size-sm);
     }
-    
+
     /* Скрываем стрелки и точки на мобильном */
     .hero__nav,
     .hero__pagination {
         display: none !important;
     }
 }
-
