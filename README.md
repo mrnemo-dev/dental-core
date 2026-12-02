@@ -14,7 +14,8 @@
 | **Demo** | Редакционный, эко | Природа, здоровье, забота |
 | **Vibrant** | Молодёжный, современный | Энергия, простота, скорость |
 
-![Бренды](screenshots/brands-comparison.png)
+![Бренды](screenshots/brand2.png)
+![Бренды](screenshots/brand2.png)
 
 ## ✨ Ключевые возможности
 
@@ -64,3 +65,63 @@
 
 // Стало
 @use 'brands/vibrant';
+
+## 📁 Структура
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+dental-core/
+├── inc/
+│   ├── cpt.php              # CPT (doctor, service, review)
+│   ├── seo-fields.php       # SEO-модуль
+│   ├── schema.php           # JSON-LD (9 типов)
+│   ├── enqueue.php          # Стили/скрипты + Swiper-init
+│   └── *-fields.php         # Поля Carbon Fields
+├── template-parts/
+│   ├── mega-menu.php        # Мега-меню услуг
+│   ├── reviews-block.php    # Блок отзывов
+│   └── ...
+├── assets/
+│   ├── scss/
+│   │   ├── tokens/          # Примитивы (цвета, радиусы, отступы)
+│   │   ├── brands/          # Темы (default, demo, vibrant)
+│   │   └── components/      # Компоненты
+│   └── js/                  # Скрипты
+└── page-*.php               # Шаблоны страниц
+
+## 📊 SEO и Schema
+SEO-модуль
+•	Наследование: индивидуальное поле → шаблон типа → дефолт
+•	Поддержка: page, post, doctor, service, category, search, 404, promotions
+•	noindex/nofollow на уровне темы и страниц
+Schema.org (JSON-LD)
+Тип	Где	Что даёт
+Dentist	все страницы	локальное SEO
+Physician	врачи	карточка врача
+MedicalProcedure	услуги	цена в сниппете
+Article	статьи	расширенный сниппет
+Review + AggregateRating	отзывы	звёзды в выдаче
+FAQPage	FAQ	вопросы в поиске
+Offer	акции	дата окончания
+
+## 🚀 Демо
+•	Видео-обзор: [[YouTube ссылка](https://youtu.be/PU-s4QAa6Bk)]
+•	Скриншоты брендов: [скриншоты в репозитории]
+## 📝 Лицензия
+Приватная разработка. Все права принадлежат владельцу клиники.
+
