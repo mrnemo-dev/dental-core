@@ -6,11 +6,13 @@
     display: flex;
     align-items: flex-start;
     justify-content: center;
-    padding: 100px 20px 20px;
+    padding: 100px var(--space-20) var(--space-20);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
+    transition:
+        opacity var(--duration-normal) var(--easing-default),
+        visibility var(--duration-normal) var(--easing-default);
 }
 
 .search-modal.is-open {
@@ -22,20 +24,21 @@
 .search-modal__overlay {
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.6);
+    background: var(--color-black-60);
     backdrop-filter: blur(4px);
 }
 
 .search-modal__content {
     position: relative;
-    background: #fff;
-    border-radius: 20px;
-    padding: 40px 40px 28px;
+    background: var(--color-bg);
+    border-radius: var(--radius-2xl);
+    padding: var(--space-40) var(--space-40) 28px;
     max-width: 720px;
     width: 100%;
+    /* TODO: 0 20px 60px с opacity 0.3 — уникальная «попапная» тень. При brand pack — унифицировать. */
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
     transform: translateY(-20px) scale(0.96);
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform var(--duration-400) var(--easing-out);
 }
 
 .search-modal.is-open .search-modal__content {
@@ -44,45 +47,49 @@
 
 .search-modal__close {
     position: absolute;
-    top: 16px;
-    right: 16px;
+    top: var(--space-md);
+    right: var(--space-md);
     width: 40px;
     height: 40px;
     background: var(--color-bg-light);
     border: none;
-    border-radius: 50%;
+    border-radius: var(--radius-full);
     cursor: pointer;
     color: var(--color-text-light);
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: background 0.3s, color 0.3s;
+    transition:
+        background var(--duration-normal) var(--easing-default),
+        color var(--duration-normal) var(--easing-default);
 
     &:hover {
         background: var(--color-primary);
-        color: #fff;
+        color: var(--color-text-inverse);
     }
 }
 
 .search-modal__form {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: var(--space-12);
 }
 
 .search-modal__field {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--space-sm);
     background: var(--color-bg-light);
     border: 2px solid transparent;
-    border-radius: 12px;
-    padding: 4px 4px 4px 20px;
-    transition: border-color 0.3s, background 0.3s;
+    border-radius: var(--radius-lg);
+    padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-20);
+    transition:
+        border-color var(--duration-normal) var(--easing-default),
+        background var(--duration-normal) var(--easing-default);
 
     &:focus-within {
         border-color: var(--color-primary);
-        background: #fff;
+        background: var(--color-bg);
     }
 }
 
@@ -90,8 +97,8 @@
     flex: 1;
     border: none;
     background: none;
-    padding: 16px 0;
-    font-size: 20px;
+    padding: var(--space-md) 0;
+    font-size: var(--font-size-xl);
     font-family: inherit;
     color: var(--color-text);
     outline: none;
@@ -113,14 +120,14 @@
     width: 52px;
     height: 52px;
     background: var(--color-primary);
-    color: #fff;
+    color: var(--color-text-inverse);
     border: none;
-    border-radius: 10px;
+    border-radius: var(--radius-10);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: background 0.3s;
+    transition: background var(--duration-normal) var(--easing-default);
 
     &:hover {
         background: var(--color-primary-dark);
@@ -131,7 +138,7 @@
     font-size: 13px;
     color: var(--color-text-light);
     margin: 0;
-    padding-left: 20px;
+    padding-left: var(--space-20);
 }
 
 /* prefers-reduced-motion */
@@ -144,28 +151,28 @@
 
 @media (max-width: 768px) {
     .search-modal {
-        padding: 20px;
+        padding: var(--space-20);
         align-items: flex-start;
     }
 
     .search-modal__content {
-        padding: 32px 20px 20px;
-        border-radius: 16px;
+        padding: var(--space-xl) var(--space-20) var(--space-20);
+        border-radius: var(--radius-xl);
     }
 
     .search-modal__close {
-        top: 12px;
-        right: 12px;
+        top: var(--space-12);
+        right: var(--space-12);
         width: 36px;
         height: 36px;
     }
 
     .search-modal__field {
-        padding-left: 16px;
+        padding-left: var(--space-md);
     }
 
     .search-modal__input {
-        font-size: 16px;
+        font-size: var(--font-size-md);
         padding: 14px 0;
     }
 
@@ -175,7 +182,7 @@
     }
 
     .search-modal__hint {
-        padding-left: 16px;
-        font-size: 12px;
+        padding-left: var(--space-md);
+        font-size: var(--font-size-xs);
     }
 }

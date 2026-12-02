@@ -1,20 +1,20 @@
 /* ─── КОНТАКТЫ ─── */
 
 .contacts-main {
-    padding: 60px 0;
-    background: #fff;
+    padding: var(--space-section-desktop) 0;
+    background: var(--color-bg);
 }
 
 .contacts-main__inner {
-    max-width: 1200px;
+    max-width: var(--container-width);
     margin: 0 auto;
-    padding: 0 40px;
+    padding: 0 var(--container-padding-desktop);
 }
 
 .contacts-main__grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 60px;
+    gap: var(--space-section-desktop);
     align-items: start;
 }
 
@@ -22,13 +22,13 @@
 .contacts-main__left {
     display: flex;
     flex-direction: column;
-    gap: 32px;
+    gap: var(--space-xl);
 }
 
 /* КАРТА */
 .contacts-map {
     width: 100%;
-    border-radius: 16px;
+    border-radius: var(--radius-xl);
     overflow: hidden;
     background: var(--color-bg-light);
 
@@ -44,13 +44,13 @@
 .contacts-info {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: var(--space-20);
 }
 
 .contacts-info__item {
     display: flex;
     align-items: flex-start;
-    gap: 16px;
+    gap: var(--space-md);
 }
 
 .contacts-info__icon {
@@ -58,7 +58,7 @@
     width: 44px;
     height: 44px;
     background: var(--color-bg-light);
-    border-radius: 10px;
+    border-radius: var(--radius-10);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -68,28 +68,28 @@
 .contacts-info__content {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--space-xs);
     min-width: 0;
     padding-top: 2px;
 }
 
 .contacts-info__label {
-    font-size: 12px;
+    font-size: var(--font-size-xs);
     text-transform: uppercase;
     letter-spacing: 0.5px;
     color: var(--color-text-light);
 }
 
 .contacts-info__value {
-    font-size: 16px;
-    font-weight: 600;
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
     color: var(--color-text);
-    line-height: 1.4;
+    line-height: var(--line-height-medium);
 }
 
 .contacts-info__value--link {
     text-decoration: none;
-    transition: color 0.3s;
+    transition: color var(--duration-normal) var(--easing-default);
 
     &:hover {
         color: var(--color-primary);
@@ -104,30 +104,30 @@
 
 .contacts-form-wrap {
     background: var(--color-bg-light);
-    padding: 40px;
-    border-radius: 16px;
+    padding: var(--space-40);
+    border-radius: var(--radius-xl);
     border: 1px solid var(--color-border);
 }
 
 .contacts-form-wrap__title {
     font-size: 28px;
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
     color: var(--color-text);
-    margin: 0 0 8px;
-    line-height: 1.2;
+    margin: 0 0 var(--space-sm);
+    line-height: var(--line-height-tight);
 }
 
 .contacts-form-wrap__text {
     font-size: 15px;
     color: var(--color-text-light);
     margin: 0 0 28px;
-    line-height: 1.5;
+    line-height: var(--line-height-normal);
 }
 
 .contacts-form {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: var(--space-md);
 }
 
 .contacts-form__field {
@@ -136,24 +136,24 @@
     gap: 6px;
 
     label {
-        font-size: 14px;
-        font-weight: 600;
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-semibold);
         color: var(--color-text);
     }
 
     .required {
-        color: #ef4444;
+        color: var(--color-danger);
     }
 
     input,
     textarea {
         width: 100%;
-        padding: 12px 16px;
+        padding: var(--space-12) var(--space-md);
         border: 1px solid var(--color-border);
-        border-radius: 8px;
+        border-radius: var(--radius-md);
         font-size: 15px;
         font-family: inherit;
-        transition: border-color 0.3s;
+        transition: border-color var(--duration-normal) var(--easing-default);
         box-sizing: border-box;
 
         &:focus {
@@ -169,7 +169,7 @@
 }
 
 .contacts-form__consent {
-    margin: 4px 0;
+    margin: var(--space-xs) 0;
 
     .checkbox {
         display: flex;
@@ -178,7 +178,7 @@
         font-size: 13px;
         color: var(--color-text-light);
         cursor: pointer;
-        line-height: 1.5;
+        line-height: var(--line-height-normal);
 
         input {
             margin-top: 3px;
@@ -196,16 +196,16 @@
 
 .contacts-form__submit {
     width: 100%;
-    padding: 16px;
+    padding: var(--space-md);
     background: var(--color-primary);
-    color: #fff;
+    color: var(--color-text-inverse);
     border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: 600;
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
     cursor: pointer;
-    transition: background 0.3s;
-    margin-top: 8px;
+    transition: background var(--duration-normal) var(--easing-default);
+    margin-top: var(--space-sm);
 
     &:hover {
         background: var(--color-primary-dark);
@@ -218,38 +218,38 @@
 }
 
 .contacts-form__message {
-    font-size: 14px;
+    font-size: var(--font-size-sm);
     text-align: center;
-    margin-top: 8px;
+    margin-top: var(--space-sm);
 }
 
 /* РЕКВИЗИТЫ */
 .contacts-requisites {
-    padding: 40px 0;
+    padding: var(--space-40) 0;
     background: var(--color-bg-light);
     border-top: 1px solid var(--color-border);
 }
 
 .contacts-requisites__inner {
-    max-width: 1200px;
+    max-width: var(--container-width);
     margin: 0 auto;
-    padding: 0 40px;
+    padding: 0 var(--container-padding-desktop);
 }
 
 .contacts-requisites__title {
-    font-size: 20px;
-    font-weight: 700;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
     color: var(--color-text);
-    margin: 0 0 16px;
+    margin: 0 0 var(--space-md);
 }
 
 .contacts-requisites__content {
-    font-size: 14px;
-    line-height: 1.7;
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
     color: var(--color-text-light);
 
     p {
-        margin: 0 0 8px;
+        margin: 0 0 var(--space-sm);
     }
 }
 
@@ -257,7 +257,7 @@
 @media (max-width: 992px) {
     .contacts-main__grid {
         grid-template-columns: 1fr;
-        gap: 40px;
+        gap: var(--space-40);
     }
 
     .contacts-main__right {
@@ -267,11 +267,11 @@
 
 @media (max-width: 768px) {
     .contacts-main {
-        padding: 40px 0;
+        padding: var(--space-section-mobile) 0;
     }
 
     .contacts-main__inner {
-        padding: 0 16px;
+        padding: 0 var(--container-padding-mobile);
     }
 
     .contacts-map {
@@ -279,14 +279,14 @@
     }
 
     .contacts-form-wrap {
-        padding: 24px 20px;
+        padding: var(--space-lg) var(--space-20);
     }
 
     .contacts-form-wrap__title {
-        font-size: 22px;
+        font-size: var(--font-size-2xl);
     }
 
     .contacts-requisites__inner {
-        padding: 0 16px;
+        padding: 0 var(--container-padding-mobile);
     }
 }
