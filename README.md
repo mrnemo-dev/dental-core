@@ -14,8 +14,7 @@
 | **Demo** | Редакционный, эко | Природа, здоровье, забота |
 | **Vibrant** | Молодёжный, современный | Энергия, простота, скорость |
 
-![Бренды](screenshots/brand2.png)
-![Бренды](screenshots/brand2.png)
+![Бренды](screenshots/brands-comparison.png)
 
 ## ✨ Ключевые возможности
 
@@ -59,7 +58,7 @@
 
 Открой `assets/scss/main.scss` и замени одну строку:
 
-```scss
+.scss
 // Было
 @use 'brands/default';
 
@@ -67,24 +66,6 @@
 @use 'brands/vibrant';
 
 ## 📁 Структура
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
 dental-core/
 ├── inc/
 │   ├── cpt.php              # CPT (doctor, service, review)
@@ -105,23 +86,16 @@ dental-core/
 └── page-*.php               # Шаблоны страниц
 
 ## 📊 SEO и Schema
-SEO-модуль
-•	Наследование: индивидуальное поле → шаблон типа → дефолт
-•	Поддержка: page, post, doctor, service, category, search, 404, promotions
-•	noindex/nofollow на уровне темы и страниц
-Schema.org (JSON-LD)
-Тип	Где	Что даёт
-Dentist	все страницы	локальное SEO
-Physician	врачи	карточка врача
-MedicalProcedure	услуги	цена в сниппете
-Article	статьи	расширенный сниппет
-Review + AggregateRating	отзывы	звёзды в выдаче
-FAQPage	FAQ	вопросы в поиске
-Offer	акции	дата окончания
+SEO-модуль:
+Наследование: индивидуальное поле → шаблон типа → дефолт
+Поддержка: page, post, doctor, service, category, search, 404, promotions
+noindex/nofollow на уровне темы и страниц
+Schema.org (JSON-LD):
+<img width="1360" height="337" alt="image" src="https://github.com/user-attachments/assets/e8110f8a-b72d-40b5-86ce-b43c46034204" />
+
 
 ## 🚀 Демо
-•	Видео-обзор: [[YouTube ссылка](https://youtu.be/PU-s4QAa6Bk)]
-•	Скриншоты брендов: [скриншоты в репозитории]
+Видео-обзор: [[YouTube ссылка](https://youtu.be/PU-s4QAa6Bk)]
+Скриншоты брендов: [скриншоты в репозитории]
 ## 📝 Лицензия
 Приватная разработка. Все права принадлежат владельцу клиники.
-
