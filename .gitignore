@@ -1,4 +1,40 @@
+# Environment
 .env
-*.log
+.env.local
+.env.*.local
+
+# WordPress config (если вдруг есть в теме)
+wp-config.php
+
+# Dependencies
+vendor/
 node_modules/
+
+# OS files
 .DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+npm-debug.log*
+
+# Build artifacts (если есть)
+dist/
+build/
+
+# Uploads (если есть в теме)
+uploads/
+*.zip
+*.tar.gz
+
+# Sensitive
+*.key
+*.pem

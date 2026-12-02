@@ -1,0 +1,125 @@
+/* ═══════════════════════════════════════════
+   BRAND: DEMO — «Тёплый редакционный»
+   
+   Демонстрация мощи токенов. Визуально отличается
+   от основного бренда радикально:
+   
+   - Цвета:     сиреневый → тёмно-зелёный, белый → кремовый
+   - Радиусы:   6-20px → 0-8px, всё острое
+   - Тени:      объёмные → плоские «бумажные» (зелёный тинт)
+   - Шрифт:     Inter → Georgia (serif) для заголовков
+   - Переходы:  0.3s → 0.5s (более «основательные»)
+   
+   Активация: в main.scss заменить
+       @use 'brands/default';
+   на
+       @use 'brands/demo';
+   ═══════════════════════════════════════════ */
+
+:root {
+    /* ─── ЦВЕТА ─── */
+    /* Основные: тёмный лесной зелёный (ассоциация с природой, эко-стоматологией) */
+    --color-primary: #2D5A3F;
+    --color-primary-dark: #1F4030;
+    --color-primary-light: #4A7E5E;
+
+    /* Текст: тёплый тёмный (не чистый чёрный, чтобы читалось «мягче») */
+    --color-text: #2A2622;
+    --color-text-light: #7A7069;
+    --color-text-muted: #A8A09A;
+
+    /* Фоны: кремовый, а не белый — «бумажное» ощущение */
+    --color-bg: #FAF7F2;
+    --color-bg-light: #F2EDE4;
+    --color-bg-placeholder: #E8E1D5;
+
+    /* Границы: тёплый бежевый */
+    --color-border: #E5DED2;
+    --color-border-strong: #D1C7B5;
+
+    /* Акценты: золотой (теплее текущего) */
+    --color-star: #D4A82A;
+
+    /* ─── РАДИУСЫ: всё острое ─── */
+    --radius-xs: 0;
+    --radius-sm: 2px;
+    --radius-md: 3px;
+    --radius-10: 3px;
+    --radius-lg: 4px;
+    --radius-xl: 6px;
+    --radius-2xl: 8px;
+    /* --radius-full остаётся 9999 — «пилюли» и аватары остаются круглыми */
+    /* Это важно: бейджи, фильтр-табы, кнопки-стрелки — не превращаются в квадраты */
+
+    /* ─── ТЕНИ: плоские, «бумажные» ─── */
+    --shadow-xs: none;
+    --shadow-sm: 0 1px 2px rgba(45, 90, 63, 0.04);
+    --shadow-md: 0 2px 6px rgba(45, 90, 63, 0.06);
+    --shadow-lg: 0 4px 12px rgba(45, 90, 63, 0.08);
+    --shadow-xl: 0 8px 28px rgba(45, 90, 63, 0.10);
+    --shadow-card: 0 2px 8px rgba(45, 90, 63, 0.06);
+    --shadow-popover: 0 2px 8px rgba(45, 90, 63, 0.08);
+    --shadow-primary: none;
+
+    /* ─── ШРИФТЫ ─── */
+    /* Georgia — всегда есть в системе, не надо грузить. 
+       Если хочешь «премиум» — подключи Playfair Display / Cormorant
+       через Google Fonts и поменяй --font-heading. */
+    --font-heading: Georgia, 'Times New Roman', 'PT Serif', serif;
+
+    /* ─── ПЕРЕХОДЫ: замедленные, «основательные» ─── */
+    --duration-fast: 0.3s;
+    --duration-normal: 0.5s;
+    --duration-400: 0.6s;
+    --duration-slow: 0.7s;
+}
+
+/* ─── ПРИМЕНЯЕМ SERIF К ЗАГОЛОВКАМ ───
+   В компонентах везде был font-family: inherit (= Inter от body).
+   Здесь мы переопределяем все крупные заголовки на --font-heading.
+   Это единственный «выход за пределы токенов» — но оправдан:
+   иначе --font-heading нигде не используется (в компонентах только --font-body). */
+h1, h2, h3, h4, h5, h6,
+.hero__title,
+.page-hero__title,
+.blog-hero__title,
+.about-hero__title,
+.post-hero__title,
+.service-hero__title,
+.doctor-hero__name,
+.prices-hero__title,
+.search-hero__title,
+.works__title,
+.blog-featured__title,
+.reviews__title,
+.about-section-title,
+.doctor-section-title,
+.service-section-title,
+.doctor-cta__title,
+.service-cta__title,
+.blog-cta__title,
+.prices-cta__title,
+.prices-cat__title,
+.blog-main__title,
+.contacts-form-wrap__title,
+.contacts-requisites__title,
+.about-stat__number,
+.about-stat__suffix,
+.about-advantage__title,
+.service-stage__title,
+.service-info__title,
+.service-prices__name,
+.blog-card__title,
+.blog-sidebar__title,
+.blog-sidebar__recent-title,
+.post-related__title,
+.promotion-card__title,
+.review-card__name,
+.work__name,
+.not-found__title,
+.search-section__title,
+.search-empty__title,
+.search-pages__title {
+    font-family: var(--font-heading);
+    letter-spacing: -0.01em;
+}

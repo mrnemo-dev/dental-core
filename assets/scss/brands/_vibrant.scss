@@ -1,0 +1,153 @@
+/* ═══════════════════════════════════════════
+   BRAND: VIBRANT — «Энергичный»
+   
+   Третий вариант. Радикально отличается от
+   Default (сиреневый спокойный) и Demo (зелёный
+   редакционный):
+   
+   - Цвета:     коралловый + персиковый тёплый фон
+   - Радиусы:   ОЧЕНЬ крупные (8-32px) — «мягкие»
+   - Шрифты:    Inter 900 (тяжёлый sans) для заголовков
+   - Тени:      малиновые с тинтом, объёмные
+   - Переходы:  быстрые + bounce (пружина)
+   
+   Активация: в main.scss заменить
+       @use 'brands/default';
+   на
+       @use 'brands/vibrant';
+   ═══════════════════════════════════════════ */
+
+:root {
+    /* ─── ЦВЕТА ─── */
+    /* Основные: яркий коралловый (молодёжный, энергичный) */
+    --color-primary: #FF3D71;
+    --color-primary-dark: #E0275B;
+    --color-primary-light: #FF7098;
+
+    /* Текст: почти чёрный (высокий контраст) */
+    --color-text: #0A0A0A;
+    --color-text-light: #6B6B6B;
+    --color-text-muted: #A8A8A8;
+
+    /* Фоны: тёплый персиково-кремовый */
+    --color-bg: #FFFBF5;
+    --color-bg-light: #FFF2E6;
+    --color-bg-placeholder: #FFE4D0;
+
+    /* Границы: тёплый бежевый */
+    --color-border: #FFE4D0;
+    --color-border-strong: #FFCDB0;
+
+    /* Семантика: ярче, чем в других брендах */
+    --color-success: #00C853;
+    --color-danger: #FF1744;
+    --color-warning: #FFB800;
+    --color-star: #FFB800;
+
+    /* ─── РАДИУСЫ: ОЧЕНЬ крупные, «мягкие» ─── */
+    --radius-xs: 4px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-10: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-2xl: 32px;
+    /* --radius-full: 9999 — без изменений */
+
+    /* ─── ТЕНИ: малиновые с тинтом, объёмные ─── */
+    --shadow-xs: 0 1px 3px rgba(255, 61, 113, 0.06);
+    --shadow-sm: 0 4px 12px rgba(255, 61, 113, 0.10);
+    --shadow-md: 0 8px 24px rgba(255, 61, 113, 0.14);
+    --shadow-lg: 0 16px 40px rgba(255, 61, 113, 0.18);
+    --shadow-xl: 0 24px 60px rgba(255, 61, 113, 0.22);
+    --shadow-card: 0 12px 32px rgba(255, 61, 113, 0.16);
+    --shadow-popover: 0 8px 20px rgba(255, 61, 113, 0.16);
+    --shadow-primary: 0 8px 24px rgba(255, 61, 113, 0.35);
+
+    /* ─── ШРИФТЫ: остаются sans, но heavy ─── */
+    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-heading: 'Inter', system-ui, -apple-system, sans-serif;
+
+    /* ─── ПЕРЕХОДЫ: быстрые + bounce ─── */
+    --duration-fast: 0.15s;
+    --duration-normal: 0.2s;
+    --duration-400: 0.25s;
+    --duration-slow: 0.35s;
+
+    /* Bounce — «пружина», при hover-эффектах добавляет жизни.
+       Осторожно: применяется к --transition-normal во всех компонентах. */
+    --easing-default: ease;
+    --easing-in-out: cubic-bezier(0.34, 1.56, 0.64, 1);  /* bounce */
+    --easing-out: cubic-bezier(0.16, 1, 0.3, 1);         /* smooth (оставлен) */
+    --easing-in: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* ─── ТЯЖЁЛЫЕ ЗАГОЛОВКИ ───
+   В Default/Demo заголовки были 700 (bold). Здесь — 900 (black/heavy).
+   Применяем ко всем крупным заголовкам через селекторы. */
+h1, h2, h3,
+.hero__title,
+.page-hero__title,
+.blog-hero__title,
+.about-hero__title,
+.post-hero__title,
+.service-hero__title,
+.doctor-hero__name,
+.prices-hero__title,
+.search-hero__title,
+.works__title,
+.blog-featured__title,
+.reviews__title,
+.about-section-title,
+.doctor-section-title,
+.service-section-title,
+.doctor-cta__title,
+.service-cta__title,
+.blog-cta__title,
+.prices-cta__title,
+.prices-cat__title,
+.blog-main__title,
+.contacts-form-wrap__title,
+.about-stat__number,
+.about-stat__suffix,
+.about-advantage__title,
+.service-stage__title,
+.service-info__title,
+.blog-card__title,
+.blog-sidebar__title,
+.post-related__title,
+.promotion-card__title,
+.review-card__name,
+.work__name,
+.not-found__title,
+.search-section__title,
+.search-empty__title {
+    font-weight: 900;
+    letter-spacing: -0.02em;
+}
+
+/* ─── КНОПКИ С BORDER-RADIUS FULL ───
+   В Default были 6px. Здесь — 9999px «пилюли». */
+.hero__btn,
+.site-header__cta,
+.service-hero__cta,
+.doctor-hero__cta,
+.blog-cta__btn,
+.service-cta__btn,
+.doctor-cta__btn,
+.prices-cta__btn,
+.doctors-archive-cta__btn,
+.services-archive-cta__btn,
+.doctors-archive__empty-cta,
+.services-archive__empty-cta,
+.prices-empty__cta,
+.mobile-menu__cta,
+.footer-top__cta,
+.contacts-form__submit,
+.appointment__submit,
+.appointment-modal__submit,
+.search-empty__link,
+.not-found__link {
+    border-radius: var(--radius-full);
+    font-weight: 700;
+}

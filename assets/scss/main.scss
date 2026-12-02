@@ -17,7 +17,9 @@
 @use 'tokens/spacing';
 
 /* ─── 2. BRAND ─── */
-@use 'brands/default';
+//@use 'brands/default';
+//@use 'brands/demo';
+@use 'brands/vibrant';
 
 /* ─── 3. BASE ─── */
 @use 'base/reset';

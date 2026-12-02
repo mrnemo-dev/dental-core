@@ -28,7 +28,7 @@
     /* TODO: градиент на старых цветах (139,92,246) и (124,58,237) —
        не совпадает с текущим --color-primary. Заменить при создании brand pack
        на rgba(var(--color-primary-rgb), 0.85) / rgba(var(--color-primary-dark-rgb), 0.75). */
-    background: linear-gradient(135deg, rgba(139, 92, 246, 0.85), rgba(124, 58, 237, 0.75));
+    //background: linear-gradient(135deg, rgba(139, 92, 246, 0.85), rgba(124, 58, 237, 0.75));
     z-index: 1;
 }
 
